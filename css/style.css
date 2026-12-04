@@ -120,3 +120,16 @@ tbody th { padding: .8em .3em; }
   .unit i { display: none; }
   table { min-width: 580px; }
 }
+
+@media (max-width: 700px) {
+  .system { background: repeating-radial-gradient(circle at center, transparent 0 calc(18vw - 1px), #c1b49a40 18vw, transparent calc(18vw + 1px)); }
+  .center { width: min(48%, 25svh); }
+  .Kerberos { left: 28%; top: 23%; }
+  .Nix { left: 80%; top: 31%; }
+  .Charon { left: 46%; top: 72%; }
+  .Styx { left: 22%; top: 90%; }
+  .Hydra { left: 77%; top: 91%; }
+  table { min-width: 0; font-size: clamp(11px, 3vw, 16px); }
+  thead th span { padding: .4em .15em; }
+  thead td, tbody th { width: 18%; }
+}
