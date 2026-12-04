@@ -5,24 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>134340 · The Story of Pluto</title>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/site.js" defer></script>
 </head>
 <body>
 <header>
 <a class="brand" href="#home">134340</a>
-<a class="toggle" href="#menu" aria-label="메뉴 열기">☰</a>
-<div id="menu">
-<a class="close" href="#home" aria-label="홈으로 닫기">×</a>
-<nav>
-<a href="#home">홈</a>
-<a href="#history">일대기</a>
-<a href="#moons">위성</a>
-<a href="#structure">구조</a>
-<a href="#numbers">수치</a>
-<a href="#compare">비교</a>
-</nav>
-</div>
-<nav class="desktop">
-<a href="#home">홈</a>
+<button class="toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+<nav id="navigation" aria-label="주 메뉴">
+<a href="#home" aria-current="page">홈</a>
 <a href="#history">일대기</a>
 <a href="#moons">위성</a>
 <a href="#structure">구조</a>
@@ -33,7 +23,7 @@
 <main>
 <section id="home" aria-label="홈">
 <h1>
-<img class="" src="images/THE_STORY_OF_PLUTO.png" alt="The Story of Pluto">
+<img class="" src="images/Title.png" alt="The Story of Pluto">
 </h1>
 <img class="hero" src="images/Pluto.png" alt="명왕성의 밝은 하트 모양 지형">
 <p>태양빛마저 희미해지는 머나먼 궤도 위에서<br>명왕성은 오늘도 아주 긴 밤을 지나며 느리게 태양을 돈다.<br>그곳에서는 여느 때와 다르지 않았을 고요한 하루,<br>오랫동안 명왕성이 차지했던 아홉 번째 행성의 자리가 비었다.<br>무엇이 그토록 먼 곳을 돌고 있던 얼어붙은 천체를 행성의 경계 밖으로 밀어냈을까?</p>
@@ -239,36 +229,93 @@
 <section id="moons" aria-label="명왕성의 위성">
 <div class="system">
 <img class="center" src="images/Pluto.png" alt="명왕성">
-<figure class="moon Charon">
-<img class="" src="images/Charon_H.png" alt="">
-<figcaption>카론 Charon</figcaption>
-</figure>
-<figure class="moon Styx">
-<img class="" src="images/3_Styx.png" alt="">
-<figcaption>스틱스 Styx</figcaption>
-</figure>
-<figure class="moon Nix">
-<img class="" src="images/3_Nix.png" alt="">
-<figcaption>닉스 Nix</figcaption>
-</figure>
-<figure class="moon Hydra">
-<img class="" src="images/3_Hydra.png" alt="">
-<figcaption>히드라 Hydra</figcaption>
-</figure>
-<figure class="moon Kerberos">
-<img class="" src="images/3_Kerberos.png" alt="">
-<figcaption>케르베로스 Kerberos</figcaption>
-</figure>
+<a class="moon Charon" href="#moons/charon"><img class="" src="images/Charon_H.png" alt=""><span>카론 Charon</span></a>
+<a class="moon Styx" href="#moons/styx"><img class="" src="images/3_Styx.png" alt=""><span>스틱스 Styx</span></a>
+<a class="moon Nix" href="#moons/nix"><img class="" src="images/3_Nix.png" alt=""><span>닉스 Nix</span></a>
+<a class="moon Hydra" href="#moons/hydra"><img class="" src="images/3_Hydra.png" alt=""><span>히드라 Hydra</span></a>
+<a class="moon Kerberos" href="#moons/kerberos"><img class="" src="images/3_Kerberos.png" alt=""><span>케르베로스 Kerberos</span></a>
 </div>
+<article class="detail-screen" data-route="moons/charon" hidden>
+<a class="detail-arrow detail-back" href="#moons" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-next" href="#moons/styx" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Charon_H.png" alt="" loading="lazy"><figcaption><h2>카론 Charon</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>크기와 공전·자전 주기</h3><p>다섯 위성 중 가장 크며, 명왕성 크기의 절반을 넘는다. 카론의 공전·자전 주기, 명왕성의 자전 주기 모두 약 6.39일으로 서로에게 늘 같은 면을 보이는 상호 조석 고정 현상이 일어난다. 이로 인해 명왕성의 한쪽 하늘에서는 카론이 거의 같은 자리에 머물고 반대쪽 하늘에서는 보이지 않는다.</p></div>
+<div><h3>모르도르 마쿨라</h3><p>물얼음으로 덮여 대체로 밝은 회색이지만 북극에는 모르도르 마쿨라라 불리는 적갈색 얼룩이 있다. 대기에서 빠져나온 메테인이 북극에서 얼어붙고, 그 일부가 자외선을 받아 유기물로 바뀌어 쌓이면서 붉은빛을 띠게 됐다고 본다.</p></div>
+<div><h3>방위별 지형</h3><p>북쪽에는 울퉁불퉁한 고지대, 남쪽에는 불칸 평원이 있다. 내부의 바다가 얼면서 팽창해 얼음 껍질이 갈라지고 그 틈으로 흘러나온 물과 암모니아의 혼합물이 지표를 덮은 뒤 다시 얼어 평원을 이루었다는 가설이 있다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="moons/styx" hidden>
+<a class="detail-arrow detail-back" href="#moons" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#moons/charon" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#moons/nix" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Styx.png" alt="" loading="lazy"><figcaption><h2>스틱스 Styx</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>발견과 이름</h3><p>명왕성의 다섯 위성 중 가장 작고, 마지막으로 발견됐다. 2012년 마크 쇼월터 연구팀은 뉴 호라이즌스의 비행 경로에 위험이 될 만한 위성이나 고리를 찾다가 허블 우주망원경으로 스틱스를 포착했다. 처음에는 &#x27;P5&#x27;로 불렸으며, 이후 그리스 신화에서 지상과 지하 세계의 경계를 흐르는 강의 이름을 얻었다.</p></div>
+<div><h3>공전과 자전</h3><p>카론과 닉스의 궤도 사이에서 명왕성과 카론의 공통 질량중심을 약 20일에 한 바퀴 돈다. 밝기 변화로 알아낸 자전 주기는 약 3.24일이다. 1번 공전하는 동안 6바퀴 넘게 자전하므로 카론과 달리 명왕성을 향하는 면이 계속 바뀐다.</p></div>
+<div><h3>크기와 모양</h3><p>2015년 뉴 호라이즌스가 촬영한 영상과 밝기 변화를 바탕으로 추정한 크기는 약 16×9×8km다. 가장 긴 축이 가장 짧은 축의 약 2배로, 한쪽으로 길쭉하다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="moons/nix" hidden>
+<a class="detail-arrow detail-back" href="#moons" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#moons/styx" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#moons/kerberos" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Nix_H.png" alt="" loading="lazy"><figcaption><h2>닉스 Nix</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>크기와 공전・자전 주기</h3><p>2005년 5월 히드라와 함께 발견된 위성이다. 48x34x31km로 스틱스와 케르베로스 사이에서 명왕성과 카론의 공통 질량 중심을 약 24.85일에 1바퀴 돈다. 1번 공전하는 동안 약 14번 자전한다.</p></div>
+<div><h3>붉은 얼룩</h3><p>뉴 호라이즌스가 촬영한 사진에서 가장 큰 충돌구 주변만 표면이 붉게 보인다. 충돌한 천체의 물질이 남았거나 충돌로 얼음층 아래에 묻혀 있던 물질이 드러났을 가능성이 있다.</p></div>
+<div><h3>표면과 기원</h3><p>적외선 관측으로 결정질 물얼음과 암모니아의 흔적이 확인됐다. 충돌구 수와 예상 충돌 빈도를 비교한 결과, 표면 나이가 약 40억 년에 이를 것으로 추정된다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="moons/kerberos" hidden>
+<a class="detail-arrow detail-back" href="#moons" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#moons/nix" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#moons/hydra" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/3_Kerberos.png" alt="" loading="lazy"><figcaption><h2>케르베로스 Kerberos</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>발견과 운동</h3><p>닉스와 히드라 사이를 돌며, 2011년 명왕성의 고리를 찾던 중 발견됐다. 처음에는 P4로 불렸으며 이후 지하 세계의 머리 셋 달린 개의 이름을 얻었다. 공전 주기 약 32.17일, 자전 주기 약 5.3일로, 공전 1번 동안 약 6바퀴 자전한다.</p></div>
+<div><h3>크기와 모양</h3><p>2015년 뉴 호라이즌스가 촬영한 사진에서 크기가 다른 두 덩어리가 이어진 모습이 드러났다. 별개의 두 천체가 낮은 속도로 만나 부서지지 않고 붙었을 가능성이 제기되었다.</p></div>
+<div><h3>밝은 표면</h3><p>어두울 것으로 예상했지만 실제로는 표면 반사율 약 50%로 다른 위성들과 비슷했다. 지구에서 희미하게 보인 이유는 빛을 반사하는 면적이 작았기 때문이다. 높은 반사율로 표면에 물얼음이 넓게 분포할 수 있음을 알 수 있다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="moons/hydra" hidden>
+<a class="detail-arrow detail-back" href="#moons" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#moons/kerberos" aria-label="이전 상세 화면">‹</a>
+<figure class="detail-visual"><img src="images/Hydra_H.png" alt="" loading="lazy"><figcaption><h2>히드라 Hydra</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>발견과 공전・자전 주기</h3><p>명왕성의 다섯 위성 중 가장 바깥쪽을 돌며, 2005년 5월 닉스와 함께 발견됐다. 그리스 신화 속 머리 여러 개 달린 물뱀에서 이름을 따왔다. 공전 주기는 약 38.2일, 자전 주기는 약 10시간 19분으로, 1번 공전하는 동안 약 89바퀴를 돌 만큼 자전 주기가 빠르다.</p></div>
+<div><h3>크기와 모양</h3><p>62×37×29km로, 가장 긴 축이 가장 짧은 축의 2배를 넘는다. 뉴 호라이즌스의 사진에 불룩하고 가운데가 움푹 들어간 윤곽이 드러났고 밝은 표면에서 충돌구로 추정되는 지름 약 10km의 어두운 원형 구조도 보인다.</p></div>
+<div><h3>표면과 기원</h3><p>적외선 관측 결과 표면이 결정질 물얼음으로 구성됨을 확인했다. 명왕성과 카론이 형성될 무렵 거대한 충돌로 흩어진 얼음 파편 일부가 다시 뭉쳐 히드라가 됐다는 가설이 있다.</p></div></div>
+</article>
 </section>
 <section id="structure" aria-label="명왕성의 구조">
+<div class="structure-overview">
 <div class="cutaway">
 <img class="" src="images/Pluto.png" alt="명왕성">
-<span>내부</span>
-<span>표면</span>
-<span>대기</span>
+<a href="#structure/inside">내부</a>
+<a href="#structure/surface-1">표면</a>
+<a href="#structure/atmosphere-1">대기</a>
 </div>
-<p>태양빛이 희미하게 닿는 곳, 명왕성의 얼음 평원 위로 옅은 안개가 떠 있다.멀리서 보면 고요하기만 한 표면에는 높은 산과 깊은 골이 새겨져 있다. 그 얼음 아래에는 아직 얼지 않은 바다가 숨어 있을까?이토록 차가운 천체는 희미한 대기를 품고 있을까?</p>
+<p>태양빛이 희미하게 닿는 곳, 명왕성의 얼음 평원 위로 옅은 안개가 떠 있다. 멀리서 보면 고요하기만 한 표면에는 높은 산과 깊은 골이 새겨져 있다. 그 얼음 아래에는 아직 얼지 않은 바다가 숨어 있을까? 이토록 차가운 천체는 희미한 대기를 품고 있을까?</p>
+</div>
+<article class="detail-screen" data-route="structure/inside" hidden>
+<a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-next" href="#structure/surface-1" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Inside.png" alt="명왕성의 내부 단면"><figcaption><h2>내부</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>암석 핵</h3><p>명왕성의 평균 밀도는 약 1.85g/cm³로 물 얼음의 약 2배이며 이는 내부에 암석이 상당량 들어 있다는 단서이다. 형성 초기에는 밀도가 높은 암석이 중심에 모여 핵을 이루고 물 얼음은 그 바깥에 자리 잡았을 것으로 추정되며 핵 속 방사성 원소 붕괴는 내부에 열을 공급한다.</p></div>
+<div><h3>얼음 맨틀</h3><p>암석 핵 바깥에는 주로 명왕성의 추위에서 암석처럼 단단해진 물얼음으로 구성된 두꺼운 층이 있는 것으로 추정된다. 연구진은 주변 평원보다 약 3,500m 높이 솟은 산봉우리도 질소나 메탄 얼음보다 단단한 물얼음이 지탱하고 있을 가능성이 크다고 본다.</p></div>
+<div><h3>지하 바다</h3><p>핵에서 나온 열이 충분히 남아 있다면, 핵과 얼음층 사이에 액체 상태의 물이 존재할 수 있다. 표면의 긴 균열과 단층은 이 가설을 뒷받침하는 단서다. 지하의 물이 일부 얼면서 부피가 늘어나 바깥쪽 얼음 껍질을 밀어 벌렸을 수 있기 때문이다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="structure/surface-1" hidden>
+<a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/inside" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#structure/surface-2" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Surface1.png" alt="명왕성 표면의 적외선 분광 지도"><figcaption><h2>표면</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>분광 관측</h3><p>뉴 호라이즌스 호의 적외선 분광기(LEISA)로 관측한 지도는 얼음별 빛 흡수 파장 차이를 통해 표면 성분을 구별하며, 노란색과 흰색에 가까울수록 물 얼음의 신호가 강하다.</p></div>
+<div><h3>평원과 산맥</h3><p>하트 모양 지형의 서쪽에 있는 스푸트니크 평원은 실제 사진에서는 밝지만, 지도에서는 회색으로 보인다. 표면을 덮은 질소 얼음 때문에 물얼음 신호를 포착하기 어렵기 때문이다. 반면 평원 가장자리의 산악 지대에서는 물얼음이 표면에 드러난다.</p></div>
+<div><h3>흐르는 얼음</h3><p>명왕성의 추위에서 물얼음은 암석처럼 단단해 약 3,500m의 봉우리를 지탱하지만, 질소 얼음은 빙하처럼 천천히 흐른다. 평원의 각진 덩어리 일부가 산지에서 떨어져 나와 질소 빙하에 실려 온 물얼음 조각일 가능성이 있다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="structure/surface-2" hidden>
+<a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/surface-1" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#structure/atmosphere-1" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Surface2.png" alt="명왕성 표면의 다중분광 사진"><figcaption><h2>표면</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>다중분광 촬영</h3><p>뉴 호라이즌스 호의 다중분광 카메라(MVIC)가 여러 파장에서 포착한 밝기를 비교해 일반 사진으로는 구별하기 어려운 명왕성 표면의 미세한 색 차이를 극대화했다.</p></div>
+<div><h3>지형의 경계</h3><p>중앙의 스푸트니크 평원은 옅은 분홍빛을 띠며 왼쪽 가장자리에서는 보라색 띠와 청록색 지대로 색이 급격히 전환된다. 북쪽 지역은 연두색과 노란색이 넓게 섞이며 완만하게 변해 대조적인 지형 경계를 보여준다.</p></div>
+<div><h3>색의 의미</h3><p>지형별 빛 반사 특성의 차이를 시각적으로 대비시키기 위해 주성분 분석(PCA)을 적용했다. 표현된 색상은 반사 특성의 유사도를 나타낼 뿐이므로 구체적인 얼음 성분을 파악하려면 별도의 분광 자료가 필요하다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="structure/atmosphere-1" hidden>
+<a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/surface-2" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#structure/atmosphere-2" aria-label="다음 상세 화면">›</a>
+<figure class="detail-visual"><img src="images/Pluto_glow.png" alt="명왕성"><figcaption><h2>대기</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>희박한 기압</h3><p>명왕성의 대기는 질소(약 97%)를 주성분으로 메탄(약 2.5%)과 일산화탄소(약 0.5%)가 소량 섞여 있다. 지표면 기압은 지구 해수면 기압의 약 10만 분의 1에 불과할 정도로 매우 희박하다.</p></div>
+<div><h3>계절에 따른 얼음의 순환</h3><p>햇빛을 받아 온도가 오른 표면의 질소 얼음은 기체로 승화해 대기로 유입되었다가 차가운 지역에 닿으면 다시 얼어 서리처럼 쌓인다. 이러한 계절적 순환 과정에서 기체 유입량과 응결량이 달라지며 대기압도 함께 변한다.</p></div>
+<div><h3>상층 대기의 연무층</h3><p>태양 자외선이 메탄을 분해하며 만든 미세 입자들이 햇빛을 산란시켜 가장자리에 푸른 띠를 형성한다. 200km 이상 높이에서 연무층 약 20개가 관측되었으며 일부는 1,000km까지 뻗어 있다.</p></div></div>
+</article>
+<article class="detail-screen" data-route="structure/atmosphere-2" hidden>
+<a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/atmosphere-1" aria-label="이전 상세 화면">‹</a>
+<figure class="detail-visual"><div class="haze-ring" role="img" aria-label="푸른 대기 연무층을 표현한 모식도"></div><figcaption><h2>대기</h2></figcaption></figure>
+<div class="detail-copy"><div><h3>빛의 산란</h3><p>뉴 호라이즌스 호가 명왕성 너머에서 태양을 바라보며 촬영하자 가장자리를 따라 푸른 띠가 포착되었다. 대기 중의 연무 입자들이 파장이 짧은 푸른빛을 산란시키면서 윤곽이 푸르게 드러났다.</p></div>
+<div><h3>입자 생성 과정</h3><p>메탄과 질소 분자가 태양 자외선에 의해 분해된 뒤 재결합하면서 아세틸렌·에틸렌 등 복잡한 유기물 입자가 만들어지고 곧 지표면으로 가라앉으며 서로 뭉치거나 표면에 얼음이 응결해 커져간다.</p></div>
+<div><h3>다층 구조</h3><p>연무를 확대하면 약 20개의 밝고 어두운 띠가 200km 이상 높이까지 겹겹이 쌓여 있다. 각 층의 두께는 1~5km로 얇지만 수평으로는 1,000km까지 뻗어 있어 겉을 넓게 감싸고 있다.</p></div></div>
+</article>
 </section>
 <section id="numbers" aria-label="숫자로 보는 명왕성">
 <dl class="metrics">
@@ -378,19 +425,19 @@
 <td>
 </td>
 <th scope="col">
-<span>지구 Earth</span>
+<button type="button" data-column="1" aria-pressed="false">지구 Earth</button>
 <img class="" src="images/Earth.png" alt="">
 </th>
 <th scope="col">
-<span>달 Moon</span>
+<button type="button" data-column="2" aria-pressed="false">달 Moon</button>
 <img class="" src="images/Moon.png" alt="">
 </th>
 <th scope="col">
-<span>명왕성 Pluto</span>
+<button type="button" data-column="3" aria-pressed="false">명왕성 Pluto</button>
 <img class="" src="images/Pluto.png" alt="">
 </th>
 <th scope="col">
-<span>에리스 Eris</span>
+<button type="button" data-column="4" aria-pressed="false">에리스 Eris</button>
 <img class="" src="images/Eris.png" alt="">
 </th>
 </tr>
@@ -398,69 +445,45 @@
 <tbody>
 <tr>
 <th scope="row">분류</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>행성</span></td>
+<td><span hidden>자연 위성</span></td>
+<td><span hidden>왜소행성</span></td>
+<td><span hidden>왜소행성</span></td>
 </tr>
 <tr>
 <th scope="row">반지름</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>6,371 km</span></td>
+<td><span hidden>1,737 km</span></td>
+<td><span hidden>1,188 km</span></td>
+<td><span hidden>1,163 km</span></td>
 </tr>
 <tr>
 <th scope="row">태양과의 거리</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>1 AU</span></td>
+<td><span hidden>약 1 AU</span></td>
+<td><span hidden>39.5 AU</span></td>
+<td><span hidden>67 AU</span></td>
 </tr>
 <tr>
 <th scope="row">표면 온도</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>15°C</span></td>
+<td><span hidden>−20°C</span></td>
+<td><span hidden>−232°C</span></td>
+<td><span hidden>−243 ~ −217°C</span></td>
 </tr>
 <tr>
 <th scope="row">공전 주기</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>1년</span></td>
+<td><span hidden>27.3일</span></td>
+<td><span hidden>248년</span></td>
+<td><span hidden>558년</span></td>
 </tr>
 <tr>
 <th scope="row">자전 주기</th>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
+<td><span hidden>24시간</span></td>
+<td><span hidden>27.3일</span></td>
+<td><span hidden>6.39일</span></td>
+<td><span hidden>15.8일</span></td>
 </tr>
 </tbody>
 </table>
