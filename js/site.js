@@ -61,3 +61,89 @@ for (const button of comparison.querySelectorAll('[data-column]')) {
     }
   });
 }
+
+const timeline = document.querySelector('.timeline');
+const header = document.querySelector('header');
+let timelineFrame = 0;
+
+function updateTimeline() {
+  timelineFrame = 0;
+  const bounds = timeline.getBoundingClientRect();
+  if (!bounds.height) return;
+  const top = header.getBoundingClientRect().bottom;
+  const travel = Math.max(1, bounds.height - (window.innerHeight - top));
+  const progress = Math.min(1, Math.max(0, (top - bounds.top) / travel));
+  timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
+}
+
+function scheduleTimeline() {
+  if (!timelineFrame) timelineFrame = requestAnimationFrame(updateTimeline);
+}
+
+window.addEventListener('scroll', scheduleTimeline, { passive: true });
+window.addEventListener('resize', scheduleTimeline);
+window.addEventListener('hashchange', scheduleTimeline);
+new ResizeObserver(scheduleTimeline).observe(timeline);
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function prepareMetric(value) {
+  const finalText = value.textContent.trim();
+  const reference = document.createElement('span');
+  reference.className = 'metric-reference';
+  reference.textContent = finalText;
+  const visual = document.createElement('span');
+  visual.className = 'metric-mix';
+  visual.setAttribute('aria-hidden', 'true');
+  value.classList.add('metric-value');
+  value.replaceChildren(reference, visual);
+  return { finalText, visual };
+}
+
+function animateMetric(value, { finalText, visual }) {
+  const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const characters = Array.from(finalText, character => {
+    const pool = /[0-9]/.test(character) ? '0123456789' : superscripts.includes(character) ? superscripts : '';
+    const glyph = document.createElement('span');
+    if (pool === '0123456789') glyph.className = 'mix-digit';
+    return { character, pool, glyph };
+  });
+  visual.replaceChildren(...characters.map(item => item.glyph));
+
+  const step = 500;
+  const start = performance.now();
+  let lastTick = -1;
+
+  function draw(now) {
+    const tick = Math.floor((now - start) / 65);
+    const active = Math.floor((now - start) / step) - 1;
+    if (reducedMotion.matches || active >= characters.length) {
+      value.classList.remove('metric-value');
+      value.textContent = finalText;
+      return;
+    }
+    if (tick !== lastTick) {
+      for (const [index, { glyph, character, pool }] of characters.entries()) {
+        glyph.textContent = index < active ? character
+          : index === active ? (pool ? pool[Math.floor(Math.random() * pool.length)] : character)
+          : '';
+      }
+      lastTick = tick;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const metrics = new Map([...document.querySelectorAll('#numbers .metric dd:first-of-type')]
+    .map(value => [value, prepareMetric(value)]));
+  const observer = new IntersectionObserver(entries => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      animateMetric(target, metrics.get(target));
+    }
+  }, { threshold: .15, rootMargin: '-' + Math.ceil(header.offsetHeight) + 'px 0px 0px' });
+  for (const value of metrics.keys()) observer.observe(value);
+}
