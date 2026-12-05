@@ -72,8 +72,8 @@ function updateTimeline() {
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
   const top = header.getBoundingClientRect().bottom;
-  const markerY = (top + window.innerHeight) / 2;
-  const travel = Math.max(1, bounds.height - (window.innerHeight - top));
+  const markerY = top;
+  const travel = Math.max(1, bounds.height);
   const progress = Math.min(1, Math.max(0, (markerY - bounds.top) / travel));
   timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
 }
@@ -146,15 +146,12 @@ function animateMetric(value, { finalText, visual }) {
   requestAnimationFrame(draw);
 }
 
-if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const metrics = new Map([...document.querySelectorAll('#numbers .metric dd:first-of-type')]
-    .map(value => [value, prepareMetric(value)]));
-  const observer = new IntersectionObserver(entries => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      animateMetric(target, metrics.get(target));
-    }
-  }, { threshold: .15, rootMargin: '-' + Math.ceil(header.offsetHeight) + 'px 0px 0px' });
-  for (const value of metrics.keys()) observer.observe(value);
+const metricValues = [...document.querySelectorAll('#numbers .metric dd:first-of-type')];
+function animateAllMetrics() {
+  if (reducedMotion.matches || !document.querySelector('#numbers').classList.contains('is-current')) return;
+  for (const value of metricValues) animateMetric(value, prepareMetric(value));
 }
+if (document.querySelector('#numbers').classList.contains('is-current')) requestAnimationFrame(animateAllMetrics);
+window.addEventListener('hashchange', () => {
+  if (document.querySelector('#numbers').classList.contains('is-current')) requestAnimationFrame(animateAllMetrics);
+});
