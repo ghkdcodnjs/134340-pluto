@@ -277,16 +277,16 @@ summary.event-head:focus-visible { outline: 2px solid var(--ink); outline-offset
 
 /* 5 수치 */
 .metrics { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); align-items: center; gap: 2.4vw 0; padding: var(--gutter); }
-.metric { display: grid; grid-template-columns: minmax(0,1fr) auto; justify-content: stretch; align-items: center; column-gap: .5em; grid-column: span 6; font-size: 3.4vw; }
+.metric { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; justify-content: stretch; align-items: end; column-gap: .5em; grid-column: span 6; font-size: 3.4vw; }
 .metric:nth-child(-n+11) { grid-column: span 10; font-size: 5vw; }
 .metric:nth-child(-n+8) { grid-column: span 15; font-size: 8vw; }
 .metric:nth-child(-n+2) { grid-column: span 30; font-size: 15vw; }
-.metric dd:first-of-type { grid-area: 1 / 2 / 3 / 3; justify-self: end; line-height: 1; letter-spacing: -.065em; }
+.metric dd:first-of-type { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: end; line-height: 1; letter-spacing: -.065em; }
 .metric dt, .unit { grid-column: 1; justify-self: start; font-size: max(12px,.26em); }
-.metric dt { grid-row: 1; }
+.metric dt { grid-row: 1; align-self: start; }
 .metric dt { border-bottom: 1px solid; }
-.unit { display: flex; align-items: center; gap: .25em; white-space: nowrap; }
-.metric-icon { width: auto; height: 1em; max-width: 1.65em; object-fit: contain; }
+.unit { display: flex; grid-row: 2; align-items: baseline; gap: .25em; white-space: nowrap; }
+.metric-icon { width: auto; height: 2em; max-width: 3.3em; object-fit: contain; }
 
 .metric-value { position: relative; }
 .metric-reference { opacity: 0; white-space: nowrap; }
@@ -295,7 +295,7 @@ summary.event-head:focus-visible { outline: 2px solid var(--ink); outline-offset
 .metric-mix .mix-digit { width: 1ch; }
 .metric-final { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .metric-final span, .metric .wide-gap-before { display: inline-block; }
-.metric .wide-gap-before { margin-left: .12em; }
+.metric .wide-gap-before { margin-left: .06em; }
 .planet-criteria { height: auto; }
 
 /* 6 비교 */
