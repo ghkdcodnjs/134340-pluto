@@ -272,14 +272,14 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 
 /* 5 수치 */
 .metrics { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); align-items: center; gap: 2.4vw 0; padding: var(--gutter); }
-.metric { display: grid; grid-template-columns: minmax(18%,.36fr) minmax(0,1fr) auto; grid-template-rows: auto auto; justify-content: stretch; align-items: end; column-gap: .18em; grid-column: span 6; font-size: 3.4vw; }
+.metric { display: grid; grid-template-columns: max-content max-content max-content; grid-template-rows: auto auto; justify-content: start; align-items: end; column-gap: .12em; grid-column: span 6; font-size: 3.4vw; }
 .metric:nth-child(-n+11) { grid-column: span 10; font-size: 5vw; }
 .metric:nth-child(-n+8) { grid-column: span 15; font-size: 8vw; }
 .metric:nth-child(-n+2) { grid-column: span 30; font-size: 15vw; }
 .metric dt { grid-area: 1 / 1; justify-self: start; align-self: start; font-size: max(12px,.26em); }
 .metric-icon { grid-area: 2 / 1; justify-self: start; align-self: end; width: auto; height: 1em; max-width: 2em; object-fit: contain; }
 .metric:nth-child(1) .metric-icon, .metric:nth-child(2) .metric-icon, .metric:nth-child(4) .metric-icon { transform: scale(.8); transform-origin: left center; }
-.metric-number { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: end; line-height: 1; letter-spacing: -.065em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.metric-number { grid-area: 1 / 2 / 3 / 3; justify-self: start; align-self: end; line-height: 1; letter-spacing: -.065em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .unit { grid-area: 1 / 3 / 3 / 4; justify-self: end; align-self: end; font-size: max(12px,.26em); white-space: nowrap; }
 
 .metric-value { position: relative; }
