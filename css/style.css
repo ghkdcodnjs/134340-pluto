@@ -149,14 +149,14 @@ nav a[aria-current="page"] { font-weight: 700; }
 .timeline > h2, .event { opacity: 0; transform: translateY(20px); }
 #history.is-current .timeline > h2 { animation: reveal-up .75s ease-out 1s both; }
 #history.is-current .event { animation: reveal-up .65s ease-out both; }
-#history.is-current .event:nth-of-type(1) { animation-delay: 2s; }
-#history.is-current .event:nth-of-type(2) { animation-delay: 2.12s; }
-#history.is-current .event:nth-of-type(3) { animation-delay: 2.24s; }
-#history.is-current .event:nth-of-type(4) { animation-delay: 2.36s; }
-#history.is-current .event:nth-of-type(5) { animation-delay: 2.48s; }
-#history.is-current .event:nth-of-type(6) { animation-delay: 2.6s; }
-#history.is-current .event:nth-of-type(7) { animation-delay: 2.72s; }
-#history.is-current .event:nth-of-type(8) { animation-delay: 2.84s; }
+#history.is-current .event:nth-of-type(1) { animation-delay: 2.75s; }
+#history.is-current .event:nth-of-type(2) { animation-delay: 2.87s; }
+#history.is-current .event:nth-of-type(3) { animation-delay: 2.99s; }
+#history.is-current .event:nth-of-type(4) { animation-delay: 3.11s; }
+#history.is-current .event:nth-of-type(5) { animation-delay: 3.23s; }
+#history.is-current .event:nth-of-type(6) { animation-delay: 3.35s; }
+#history.is-current .event:nth-of-type(7) { animation-delay: 3.47s; }
+#history.is-current .event:nth-of-type(8) { animation-delay: 3.59s; }
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
 .event { padding-block: clamp(52px, 10vw, 170px) 0; }
 .event-head, .portraits { display: flex; align-items: center; justify-content: space-between; gap: 1vw; }
@@ -182,7 +182,12 @@ summary.event-head:focus-visible { outline: 2px solid var(--ink); outline-offset
   width: 100%;
   height: calc(100svh - var(--header));
   min-height: 450px;
-  background: repeating-radial-gradient(circle at center, transparent 0 calc(2 * var(--orbit-step) - 1px), #c1b49a40 calc(2 * var(--orbit-step) - .5px), #c1b49a40 calc(2 * var(--orbit-step)), transparent calc(2 * var(--orbit-step) + 1px), transparent calc(3 * var(--orbit-step) - 1px), #c1b49a40 calc(3 * var(--orbit-step) - .5px), #c1b49a40 calc(3 * var(--orbit-step)));
+  background:
+    radial-gradient(circle at center, transparent 0 calc(2 * var(--orbit-step) - 1px), #c1b49a40 calc(2 * var(--orbit-step) - .5px), #c1b49a40 calc(2 * var(--orbit-step)), transparent calc(2 * var(--orbit-step) + 1px)),
+    radial-gradient(circle at center, transparent 0 calc(3 * var(--orbit-step) - 1px), #c1b49a40 calc(3 * var(--orbit-step) - .5px), #c1b49a40 calc(3 * var(--orbit-step)), transparent calc(3 * var(--orbit-step) + 1px)),
+    radial-gradient(circle at center, transparent 0 calc(4 * var(--orbit-step) - 1px), #c1b49a40 calc(4 * var(--orbit-step) - .5px), #c1b49a40 calc(4 * var(--orbit-step)), transparent calc(4 * var(--orbit-step) + 1px)),
+    radial-gradient(circle at center, transparent 0 calc(5 * var(--orbit-step) - 1px), #c1b49a40 calc(5 * var(--orbit-step) - .5px), #c1b49a40 calc(5 * var(--orbit-step)), transparent calc(5 * var(--orbit-step) + 1px)),
+    radial-gradient(circle at center, transparent 0 calc(6 * var(--orbit-step) - 1px), #c1b49a40 calc(6 * var(--orbit-step) - .5px), #c1b49a40 calc(6 * var(--orbit-step)), transparent calc(6 * var(--orbit-step) + 1px));
 }
 .system, .orbit { isolation: isolate; }
 .center { position: absolute; top: 50%; left: 50%; width: calc(var(--orbit-step) * 1.9); transform: translate(-50%, -50%); }
