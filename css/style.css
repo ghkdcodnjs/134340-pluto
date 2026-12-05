@@ -260,16 +260,14 @@ summary.event-head:focus-visible { outline: 2px solid var(--ink); outline-offset
 
 /* 5 수치 */
 .metrics { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); align-items: center; gap: 2.4vw 0; padding: var(--gutter); }
-.metric { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; justify-content: stretch; align-items: end; column-gap: .5em; grid-column: span 6; font-size: 3.4vw; }
+.metric { display: grid; grid-template-columns: minmax(18%,.36fr) minmax(0,1fr) auto; grid-template-rows: auto auto; justify-content: stretch; align-items: end; column-gap: .18em; grid-column: span 6; font-size: 3.4vw; }
 .metric:nth-child(-n+11) { grid-column: span 10; font-size: 5vw; }
 .metric:nth-child(-n+8) { grid-column: span 15; font-size: 8vw; }
 .metric:nth-child(-n+2) { grid-column: span 30; font-size: 15vw; }
-.metric dd:first-of-type { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: end; line-height: 1; letter-spacing: -.065em; }
-.metric dt, .unit { grid-column: 1; justify-self: start; font-size: max(12px,.26em); }
-.metric dt { grid-row: 1; align-self: start; }
-.metric dt { border-bottom: 1px solid; }
-.unit { display: flex; grid-row: 2; align-items: baseline; gap: .25em; white-space: nowrap; }
-.metric-icon { width: auto; height: 2em; max-width: 3.3em; object-fit: contain; }
+.metric dt { grid-area: 1 / 1; justify-self: start; align-self: start; font-size: max(12px,.26em); border-bottom: 1px solid; }
+.metric-icon { grid-area: 2 / 1; justify-self: start; align-self: end; width: auto; height: 1em; max-width: 2em; object-fit: contain; }
+.metric-number { grid-area: 1 / 2 / 3 / 3; justify-self: end; align-self: end; line-height: 1; letter-spacing: -.065em; white-space: nowrap; }
+.unit { grid-area: 1 / 3 / 3 / 4; justify-self: end; align-self: end; font-size: max(12px,.26em); white-space: nowrap; }
 
 .metric-value { position: relative; }
 .metric-reference { opacity: 0; white-space: nowrap; }
@@ -290,7 +288,7 @@ thead button span { display: block; }
 thead button[aria-pressed="true"] { background: var(--ink); color: var(--space); }
 thead img { transition: opacity .25s ease, filter .25s ease; }
 thead th.selected img { opacity: 1; filter: brightness(1.08); }
-#compare td.selected { border-inline: 1px solid #c1b49a65; padding: .4em .2em; }
+#compare td.selected { border-inline: 0; padding: .4em .2em; }
 #compare td.selected > span:not([hidden]) { display: inline-block; animation: compare-reveal .45s ease-out both; }
 #compare tbody tr:nth-child(2) td.selected > span:not([hidden]) { animation-delay: .1s; }
 #compare tbody tr:nth-child(3) td.selected > span:not([hidden]) { animation-delay: .2s; }
@@ -330,10 +328,12 @@ tbody th { padding: 1.04em .3em; }
   .cutaway { width: min(90%, calc(100svh - var(--header) - 14rem)); }
   .structure-overview > p { max-width: 32ch; min-height: 0; justify-content: center; margin: auto; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 5vw; }
-  .metric:nth-child(n) { grid-column: span 1; display: flex; flex-wrap: wrap; column-gap: .2em; font-size: 8vw; }
-  .metric:nth-child(-n+2) { grid-column: span 2; font-size: 14vw; }
-  .metric dd:first-of-type { order: -1; width: 100%; }
-  .metric dt, .unit { border: 0; font-size: 14px; }
+  .metric:nth-child(n) { grid-column: span 1; grid-template-columns: minmax(32px,.38fr) minmax(0,1fr) auto; column-gap: .12em; font-size: 8vw; }
+  .metric:nth-child(-n+2) { grid-column: span 2; grid-template-columns: minmax(44px,.3fr) minmax(0,1fr) auto; font-size: clamp(42px,12vw,14vw); }
+  .metric dt { grid-area: 1 / 1; border: 0; font-size: 14px; }
+  .metric-icon { grid-area: 2 / 1; height: 1.7em; max-width: 2.8em; }
+  .metric-number { grid-area: 1 / 2 / 3 / 3; }
+  .unit { grid-area: 1 / 3 / 3 / 4; font-size: 14px; }
 }
 
 @media (max-width: 700px) {
@@ -344,6 +344,7 @@ tbody th { padding: 1.04em .3em; }
   table { min-width: 0; font-size: clamp(11px, 3vw, 16px); }
   thead button { padding: .4em .15em; }
   thead td, tbody th { width: 18%; }
+  tbody th, tbody td { padding-block: 1.56em; }
   #compare { height: calc(100svh - var(--header)); }
   #compare .table-wrap { height: 100%; box-sizing: border-box; }
   #compare table { height: 100%; }

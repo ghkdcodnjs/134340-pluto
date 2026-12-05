@@ -146,7 +146,7 @@ function animateMetric(value, { finalText, visual }) {
   requestAnimationFrame(draw);
 }
 
-const metricValues = [...document.querySelectorAll('#numbers .metric dd:first-of-type')];
+const metricValues = [...document.querySelectorAll('#numbers .metric-number')];
 function animateAllMetrics() {
   if (reducedMotion.matches || !document.querySelector('#numbers').classList.contains('is-current')) return;
   for (const value of metricValues) animateMetric(value, prepareMetric(value));
