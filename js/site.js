@@ -49,18 +49,19 @@ document.documentElement.classList.add('has-routing');
 showRoute();
 
 const comparison = document.querySelector('#compare table');
-for (const button of comparison.querySelectorAll('[data-column]')) {
-  button.addEventListener('click', () => {
-    const selected = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(selected));
-    button.closest('th').classList.toggle('selected', selected);
-    for (const row of comparison.tBodies[0].rows) {
-      const cell = row.cells[Number(button.dataset.column)];
-      cell.classList.toggle('selected', selected);
-      cell.firstElementChild.hidden = !selected;
-    }
-  });
-}
+comparison.tHead.addEventListener('click', event => {
+  const headerCell = event.target.closest('th');
+  const button = headerCell?.querySelector('[data-column]');
+  if (!button) return;
+  const selected = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(selected));
+  headerCell.classList.toggle('selected', selected);
+  for (const row of comparison.tBodies[0].rows) {
+    const cell = row.cells[Number(button.dataset.column)];
+    cell.classList.toggle('selected', selected);
+    cell.firstElementChild.hidden = !selected;
+  }
+});
 
 const timeline = document.querySelector('.timeline');
 const header = document.querySelector('header');
@@ -71,8 +72,9 @@ function updateTimeline() {
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
   const top = header.getBoundingClientRect().bottom;
+  const markerY = (top + window.innerHeight) / 2;
   const travel = Math.max(1, bounds.height - (window.innerHeight - top));
-  const progress = Math.min(1, Math.max(0, (top - bounds.top) / travel));
+  const progress = Math.min(1, Math.max(0, (markerY - bounds.top) / travel));
   timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
 }
 
@@ -96,16 +98,23 @@ function prepareMetric(value) {
   visual.className = 'metric-mix';
   visual.setAttribute('aria-hidden', 'true');
   value.classList.add('metric-value');
+  value.setAttribute('aria-label', finalText);
   value.replaceChildren(reference, visual);
   return { finalText, visual };
 }
 
 function animateMetric(value, { finalText, visual }) {
   const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  const characters = Array.from(finalText, character => {
+  const spacedBefore = new Map([
+    ['1.3 × 10²²', [9]],
+    ['2,377', [4]],
+    ['4.64', [3]],
+  ]);
+  const characters = Array.from(finalText, (character, index) => {
     const pool = /[0-9]/.test(character) ? '0123456789' : superscripts.includes(character) ? superscripts : '';
     const glyph = document.createElement('span');
     if (pool === '0123456789') glyph.className = 'mix-digit';
+    if (spacedBefore.get(finalText)?.includes(index)) glyph.classList.add('wide-gap-before');
     return { character, pool, glyph };
   });
   visual.replaceChildren(...characters.map(item => item.glyph));
@@ -118,8 +127,10 @@ function animateMetric(value, { finalText, visual }) {
     const tick = Math.floor((now - start) / 65);
     const active = Math.floor((now - start) / step) - 1;
     if (reducedMotion.matches || active >= characters.length) {
+      for (const { character, glyph } of characters) glyph.textContent = character;
+      visual.className = 'metric-final';
       value.classList.remove('metric-value');
-      value.textContent = finalText;
+      value.replaceChildren(visual);
       return;
     }
     if (tick !== lastTick) {
