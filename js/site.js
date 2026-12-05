@@ -72,7 +72,7 @@ function updateTimeline() {
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
   const top = header.getBoundingClientRect().bottom;
-  const markerY = top;
+  const markerY = top + Math.min(224, Math.max(96, window.innerHeight * .24));
   const travel = Math.max(1, bounds.height);
   const progress = Math.min(1, Math.max(0, (markerY - bounds.top) / travel));
   timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
@@ -114,6 +114,7 @@ function animateMetric(value, { finalText, visual }) {
     const pool = /[0-9]/.test(character) ? '0123456789' : superscripts.includes(character) ? superscripts : '';
     const glyph = document.createElement('span');
     if (pool === '0123456789') glyph.className = 'mix-digit';
+    else if (superscripts.includes(character)) glyph.className = 'mix-superscript';
     if (spacedBefore.get(finalText)?.includes(index)) glyph.classList.add('wide-gap-before');
     return { character, pool, glyph };
   });
