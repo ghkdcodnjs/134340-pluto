@@ -84,7 +84,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 #home h1 {
   display: grid;
   gap: clamp(6px, 1.1svh, 12px);
-  width: min(100%, 48vw, 34svh, 390px);
+  width: min(130%, 62.4vw, 44.2svh, 507px);
 }
 #home h1 img { width: 100%; height: auto; }
 .hero { width: min(76%, 36svh, 430px); }
@@ -110,12 +110,13 @@ nav a[aria-current="page"] { font-weight: 700; }
     padding: clamp(32px, 5vh, 64px) clamp(44px, 8vw, 144px);
     text-align: left;
   }
-  #home h1 { grid-column: 2; grid-row: 1; width: min(100%, 460px); }
+  #home h1 { grid-column: 2; grid-row: 1; width: min(130%, 598px); }
   #home .hero { grid-column: 1; grid-row: 1 / 5; justify-self: center; width: min(100%, 76vh, 700px); }
   #home p { grid-column: 2; grid-row: 2; max-width: 42ch; line-height: 2.4; text-align: center; }
   #home .cta { grid-column: 2; grid-row: 4; justify-self: center; position: relative; top: -46px; }
 }
 #home p { font-size: clamp(14px, 1.12vw, 20px); line-height: 2.7; max-width: 62ch; }
+#home .hero, #home h1, #home p { translate: 0 50px; }
 .cta { justify-self: center; border-radius: 4em; padding: .6em 1.3em; background: var(--ink); color: var(--space); font-size: clamp(18px, 2.2vw, 38px); font-weight: 750; }
 
 /* 2 일대기 */
@@ -295,6 +296,7 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 
 /* 6 비교 */
 .table-wrap { width: 100%; overflow-x: auto; padding: var(--gutter); }
+#compare .table-wrap { font-size: 1.5em; }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
 thead th { padding: 1vw; }
 thead button { width: 100%; min-height: 44px; padding: .5em; background: transparent; border: 1px solid var(--ink); border-radius: 3em; }
@@ -334,7 +336,7 @@ tbody th { padding: 1.04em .3em; }
   }
   #navigation a { justify-content: space-between; }
   #navigation a::after { content: '→'; }
-  #home h1 { width: min(90%, 34svh); }
+  #home h1 { width: min(117%, 44.2svh); }
   #home p { font-size: clamp(13px, 3.4vw, 17px); }
   #home p span { display: block; }
   .columns { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -356,7 +358,7 @@ tbody th { padding: 1.04em .3em; }
   .center { width: calc(var(--orbit-step) * 3.8); }
   .moon { font-size: clamp(22px, 2.7vw, 44px); }
   .moon img { width: clamp(56px, 8.4vw, 144px); }
-  table { min-width: 0; font-size: clamp(11px, 3vw, 16px); }
+  table { min-width: 0; font-size: clamp(16.5px, 4.5vw, 24px); }
   thead button { padding: .4em .15em; }
   thead td, tbody th { width: 18%; }
   tbody th, tbody td { padding-block: 1.56em; }
