@@ -72,7 +72,7 @@ function updateTimeline() {
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
   const top = header.getBoundingClientRect().bottom;
-  const markerY = top + Math.min(224, Math.max(96, window.innerHeight * .24) + 35;
+  const markerY = top + Math.min(224, Math.max(96, window.innerHeight * .24)) + 35;
   const travel = Math.max(1, bounds.height);
   const progress = Math.min(1, Math.max(0, (markerY - bounds.top) / travel));
   timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
