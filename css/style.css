@@ -354,7 +354,7 @@ tbody th { padding: 1.04em .3em; }
 }
 
 @media (max-width: 700px) {
-  .system { --orbit-step: min(calc((100vw - 7.5rem) / 12), 6svh); }
+  .system { --orbit-step: min(calc(8.333vw - 10px), 6svh); }
   .center { width: calc(var(--orbit-step) * 3.8); }
   .moon { font-size: clamp(11px, 1.35vw, 22px); }
   .moon img { width: clamp(56px, 8.4vw, 144px); }
