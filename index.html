@@ -283,7 +283,7 @@
 </article>
 <article class="detail-screen" data-route="structure/surface-1" hidden>
 <a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/inside" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#structure/surface-2" aria-label="다음 상세 화면">›</a>
-<figure class="detail-visual"><img src="images/Surface1.png" alt="명왕성 표면의 적외선 분광 지도"><figcaption><h2>표면</h2></figcaption></figure>
+<figure class="detail-visual"><img src="images/Surface1.png" alt="명왕성 표면의 적외선 분광 지도"><img class="surface-spectrum-bar" src="images/Bar.png" alt="분광 파장 범례"><figcaption><h2>표면</h2></figcaption></figure>
 <div class="detail-copy"><div><h3>분광 관측</h3><p>뉴 호라이즌스 호의 적외선 분광기(LEISA)로 관측한 지도는 얼음별 빛 흡수 파장 차이를 통해 표면 성분을 구별하며, 노란색과 흰색에 가까울수록 물 얼음의 신호가 강하다.</p></div>
 <div><h3>평원과 산맥</h3><p>하트 모양 지형의 서쪽에 있는 스푸트니크 평원은 실제 사진에서는 밝지만, 지도에서는 회색으로 보인다. 표면을 덮은 질소 얼음 때문에 물얼음 신호를 포착하기 어렵기 때문이다. 반면 평원 가장자리의 산악 지대에서는 물얼음이 표면에 드러난다.</p></div>
 <div><h3>흐르는 얼음</h3><p>명왕성의 추위에서 물얼음은 암석처럼 단단해 약 3,500m의 봉우리를 지탱하지만, 질소 얼음은 빙하처럼 천천히 흐른다. 평원의 각진 덩어리 일부가 산지에서 떨어져 나와 질소 빙하에 실려 온 물얼음 조각일 가능성이 있다.</p></div></div>
@@ -297,14 +297,12 @@
 </article>
 <article class="detail-screen" data-route="structure/atmosphere-1" hidden>
 <a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/surface-2" aria-label="이전 상세 화면">‹</a><a class="detail-arrow detail-next" href="#structure/atmosphere-2" aria-label="다음 상세 화면">›</a>
-<figure class="detail-visual"><img src="images/Pluto_glow.png" alt="명왕성"><figcaption><h2>대기</h2></figcaption></figure>
-<div class="detail-copy"><div><h3>희박한 기압</h3><p>명왕성의 대기는 질소(약 97%)를 주성분으로 메탄(약 2.5%)과 일산화탄소(약 0.5%)가 소량 섞여 있다. 지표면 기압은 지구 해수면 기압의 약 10만 분의 1에 불과할 정도로 매우 희박하다.</p></div>
-<div><h3>계절에 따른 얼음의 순환</h3><p>햇빛을 받아 온도가 오른 표면의 질소 얼음은 기체로 승화해 대기로 유입되었다가 차가운 지역에 닿으면 다시 얼어 서리처럼 쌓인다. 이러한 계절적 순환 과정에서 기체 유입량과 응결량이 달라지며 대기압도 함께 변한다.</p></div>
-<div><h3>상층 대기의 연무층</h3><p>태양 자외선이 메탄을 분해하며 만든 미세 입자들이 햇빛을 산란시켜 가장자리에 푸른 띠를 형성한다. 200km 이상 높이에서 연무층 약 20개가 관측되었으며 일부는 1,000km까지 뻗어 있다.</p></div></div>
+<figure class="detail-visual atmosphere-figure"><img class="air-composition-chart" src="images/air_circle.png" alt=""><ul class="air-composition-list" aria-label="명왕성 대기 구성"><li><span class="component">질소 N₂</span><span class="percentage">97%</span></li><li><span class="component">메탄 CH₄</span><span class="percentage">2.5%</span></li><li><span class="component">일산화탄소 CO</span><span class="percentage">0.5%</span></li></ul><figcaption><h2>대기</h2></figcaption></figure>
+
 </article>
 <article class="detail-screen" data-route="structure/atmosphere-2" hidden>
 <a class="detail-arrow detail-back" href="#structure" aria-label="목록으로 돌아가기">×</a><a class="detail-arrow detail-prev" href="#structure/atmosphere-1" aria-label="이전 상세 화면">‹</a>
-<figure class="detail-visual"><div class="haze-ring" role="img" aria-label="푸른 대기 연무층을 표현한 모식도"></div><figcaption><h2>대기</h2></figcaption></figure>
+<figure class="detail-visual"><img src="images/air.png" alt="명왕성 대기의 푸른 연무층"><figcaption><h2>대기</h2></figcaption></figure>
 <div class="detail-copy"><div><h3>빛의 산란</h3><p>뉴 호라이즌스 호가 명왕성 너머에서 태양을 바라보며 촬영하자 가장자리를 따라 푸른 띠가 포착되었다. 대기 중의 연무 입자들이 파장이 짧은 푸른빛을 산란시키면서 윤곽이 푸르게 드러났다.</p></div>
 <div><h3>입자 생성 과정</h3><p>메탄과 질소 분자가 태양 자외선에 의해 분해된 뒤 재결합하면서 아세틸렌·에틸렌 등 복잡한 유기물 입자가 만들어지고 곧 지표면으로 가라앉으며 서로 뭉치거나 표면에 얼음이 응결해 커져간다.</p></div>
 <div><h3>다층 구조</h3><p>연무를 확대하면 약 20개의 밝고 어두운 띠가 200km 이상 높이까지 겹겹이 쌓여 있다. 각 층의 두께는 1~5km로 얇지만 수평으로는 1,000km까지 뻗어 있어 겉을 넓게 감싸고 있다.</p></div></div>
