@@ -113,7 +113,7 @@ nav a[aria-current="page"] { font-weight: 700; }
   #home h1 { grid-column: 2; grid-row: 1; width: min(100%, 460px); }
   #home .hero { grid-column: 1; grid-row: 1 / 5; justify-self: center; width: min(100%, 76vh, 700px); }
   #home p { grid-column: 2; grid-row: 2; max-width: 42ch; line-height: 2.4; text-align: center; }
-  #home .cta { grid-column: 2; grid-row: 4; justify-self: start; position: relative; top: -46px; }
+  #home .cta { grid-column: 2; grid-row: 4; justify-self: center; position: relative; top: -46px; }
 }
 #home p { font-size: clamp(14px, 1.12vw, 20px); line-height: 2.7; max-width: 62ch; }
 .cta { justify-self: center; border-radius: 4em; padding: .6em 1.3em; background: var(--ink); color: var(--space); font-size: clamp(18px, 2.2vw, 38px); font-weight: 750; }
