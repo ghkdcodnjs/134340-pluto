@@ -35,8 +35,8 @@ function showRoute(moveFocus = false) {
 }
 
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
-navigation.addEventListener('click', event => {
-  const link = event.target.closest('a');
+document.querySelector('header').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
   if (!link) return;
   event.preventDefault();
   setMenu(false);
