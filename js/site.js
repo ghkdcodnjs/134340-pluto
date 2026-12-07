@@ -36,7 +36,13 @@ function showRoute(moveFocus = false) {
 
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
 navigation.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+  const link = event.target.closest('a');
+  if (!link) return;
+  event.preventDefault();
+  setMenu(false);
+  const destination = new URL(link.href);
+  destination.searchParams.set('_reload', String(Date.now()));
+  window.location.assign(destination.href);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {

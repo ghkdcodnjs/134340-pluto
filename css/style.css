@@ -208,7 +208,7 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
   transform-origin: 0 0;
 }
 .moon img { width: clamp(28px, 4.2vw, 72px); }
-.moon span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: .4em; white-space: nowrap; }
+.moon > span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: .4em; white-space: nowrap; text-align: center; }
 .moon:hover img { filter: drop-shadow(0 0 8px #c1b49ab0); }
 .orbit-charon { --ring: 2; --start: -17deg; --duration: 44s; }
 .orbit-styx { --ring: 3; --start: -145deg; --duration: 57s; }
@@ -273,8 +273,8 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 .structure-overview > p { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(125px, 19vh, 210px); gap: clamp(6px, 1vh, 11px); text-align: center; line-height: 1.8; margin-bottom: calc(15vh + 10px); }
 
 /* 5 수치 */
-.metrics { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); align-items: center; gap: 2.4vw 0; padding: var(--gutter); }
-.metric { display: grid; grid-template-columns: max-content max-content max-content; grid-template-rows: auto auto; justify-content: start; align-items: end; column-gap: .12em; grid-column: span 6; font-size: 3.4vw; }
+.metrics { display: grid; grid-template-columns: repeat(30,minmax(0,1fr)); align-items: center; gap: 2.4vw 1.2vw; padding: var(--gutter); }
+.metric { display: grid; grid-template-columns: max-content max-content max-content; grid-template-rows: auto auto; justify-content: start; align-items: end; column-gap: .12em; grid-column: span 6; padding: clamp(10px, 1.25vw, 22px); border-radius: clamp(12px, 1.4vw, 24px); background: rgb(193 180 154 / 10%); font-size: 3.4vw; }
 .metric:nth-child(-n+11) { grid-column: span 10; font-size: 5vw; }
 .metric:nth-child(-n+8) { grid-column: span 15; font-size: 8vw; }
 .metric:nth-child(-n+2) { grid-column: span 30; font-size: 15vw; }
@@ -387,6 +387,7 @@ tbody th { padding: 1.04em .3em; }
   padding: 60px clamp(54px, 10vw, 180px);
 }
 .detail-visual { text-align: center; }
+.detail-visual.atmosphere-figure { transform: translateY(-70px); }
 @property --chart-sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .moon-mobile-break { display: none; }
 .air-composition-stage { position: relative; width: min(100%, 48svh); aspect-ratio: 1; margin: 0 auto clamp(16px, 3vh, 28px); }
