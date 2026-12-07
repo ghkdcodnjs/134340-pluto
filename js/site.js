@@ -87,6 +87,20 @@ window.addEventListener('resize', scheduleTimeline);
 window.addEventListener('hashchange', scheduleTimeline);
 new ResizeObserver(scheduleTimeline).observe(timeline);
 
+document.addEventListener('click', event => {
+  const control = event.target.closest('.hotspot[data-topic], .spectrum-trigger[data-topic]');
+  const detail = control?.closest('.detail-screen');
+  if (!detail) return;
+
+  const show = control.getAttribute('aria-pressed') !== 'true';
+  for (const button of detail.querySelectorAll('.hotspot[data-topic], .spectrum-trigger[data-topic]')) {
+    button.setAttribute('aria-pressed', String(show && button === control));
+  }
+  for (const panel of detail.querySelectorAll('[data-topic-panel]')) {
+    panel.hidden = !show || panel.dataset.topicPanel !== control.dataset.topic;
+  }
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function prepareMetric(value) {
@@ -148,11 +162,26 @@ function animateMetric(value, { finalText, visual }) {
 }
 
 const metricValues = [...document.querySelectorAll('#numbers .metric-number')];
-function animateAllMetrics() {
-  if (reducedMotion.matches || !document.querySelector('#numbers').classList.contains('is-current')) return;
-  for (const value of metricValues) animateMetric(value, prepareMetric(value));
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const metricObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .25) continue;
+      metricObserver.unobserve(entry.target);
+      animateMetric(entry.target, prepareMetric(entry.target));
+    }
+  }, { threshold: [.25], rootMargin: '-' + Math.ceil(header.offsetHeight) + 'px 0px -12% 0px' });
+  for (const value of metricValues) metricObserver.observe(value);
+} else if (!reducedMotion.matches) {
+  const animateVisibleMetrics = () => {
+    for (const value of metricValues) {
+      if (value.dataset.animated) continue;
+      const rect = value.getBoundingClientRect();
+      if (rect.top < header.offsetHeight || rect.bottom > window.innerHeight * .88) continue;
+      value.dataset.animated = 'true';
+      animateMetric(value, prepareMetric(value));
+    }
+  };
+  window.addEventListener('scroll', animateVisibleMetrics, { passive: true });
+  window.addEventListener('resize', animateVisibleMetrics);
+  animateVisibleMetrics();
 }
-if (document.querySelector('#numbers').classList.contains('is-current')) requestAnimationFrame(animateAllMetrics);
-window.addEventListener('hashchange', () => {
-  if (document.querySelector('#numbers').classList.contains('is-current')) requestAnimationFrame(animateAllMetrics);
-});
