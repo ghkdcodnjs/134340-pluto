@@ -102,41 +102,81 @@ comparison.tHead.addEventListener('click', event => {
 const timeline = document.querySelector('.timeline');
 const header = document.querySelector('header');
 const timelineHeading = timeline.querySelector(':scope > h2');
+const timelineDot = timeline.querySelector('.timeline-dot');
+const timelineSummaries = [...timeline.querySelectorAll('summary')];
+const timelineMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let timelineFrame = 0;
 let timelineAnchorY = null;
+let dotPosition = null;
+let trailPosition = null;
+let lastTimelineFrame = 0;
 
-function updateTimeline() {
+function updateTimeline(now) {
   timelineFrame = 0;
   const bounds = timeline.getBoundingClientRect();
-  if (!bounds.height) return;
+  if (!bounds.height) {
+    dotPosition = trailPosition = timelineAnchorY = null;
+    lastTimelineFrame = 0;
+    return;
+  }
   const heading = timelineHeading.getBoundingClientRect();
   const headingCenter = heading.top + heading.height / 2;
-  if (timelineAnchorY === null) timelineAnchorY = headingCenter + window.scrollY;
-  const offset = Math.min(bounds.height, Math.max(
-    headingCenter - bounds.top, timelineAnchorY - bounds.top
-  ));
-  timeline.style.setProperty('--timeline-offset', offset + 'px');
+  if (timelineAnchorY === null) {
+    timelineAnchorY = Math.max(header.getBoundingClientRect().bottom + 12,
+      Math.min(headingCenter, window.innerHeight * .55));
+  }
+  const start = headingCenter - bounds.top;
+  const target = Math.min(bounds.height - 8, Math.max(start, timelineAnchorY - bounds.top));
+  const elapsed = lastTimelineFrame ? Math.min(50, now - lastTimelineFrame) : 16;
+  lastTimelineFrame = now;
+  if (dotPosition === null || timelineMotion.matches) dotPosition = target;
+  else dotPosition += (target - dotPosition) * (1 - Math.exp(-elapsed / 105));
+  if (trailPosition === null || timelineMotion.matches) trailPosition = dotPosition;
+  else trailPosition += (dotPosition - trailPosition) * (1 - Math.exp(-elapsed / 180));
+
+  const screenY = bounds.top + dotPosition;
+  let glow = 0;
+  for (const summary of timelineSummaries) {
+    const rect = summary.getBoundingClientRect();
+    const distance = Math.abs(screenY - (rect.top + rect.height / 2));
+    const reach = Math.max(38, rect.height * .45);
+    glow = Math.max(glow, Math.max(0, 1 - distance / reach));
+  }
+  const progress = Math.max(0, Math.min(1, dotPosition / Math.max(1, bounds.height - 8)));
+  const trailOffset = trailPosition - dotPosition;
+  timelineDot.style.setProperty('--dot-y', dotPosition.toFixed(2) + 'px');
+  timelineDot.style.setProperty('--dot-size', (8 + progress * 7).toFixed(2) + 'px');
+  timelineDot.style.setProperty('--dot-glow', glow.toFixed(3));
+  timelineDot.style.setProperty('--trail-offset', trailOffset.toFixed(2) + 'px');
+  timelineDot.style.setProperty('--trail-opacity', Math.min(.32, Math.abs(trailOffset) / 35).toFixed(3));
+
+  if (!timelineMotion.matches && (Math.abs(target - dotPosition) > .1 || Math.abs(trailOffset) > .1)) {
+    scheduleTimeline();
+  } else {
+    lastTimelineFrame = 0;
+  }
 }
 
 function scheduleTimeline() {
   if (!timelineFrame) timelineFrame = requestAnimationFrame(updateTimeline);
 }
 
+function resetTimeline() {
+  timelineAnchorY = dotPosition = trailPosition = null;
+  lastTimelineFrame = 0;
+  scheduleTimeline();
+}
+
 window.addEventListener('scroll', scheduleTimeline, { passive: true });
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#history') {
-    timelineAnchorY = null;
-    scheduleTimeline();
-  }
-});
-window.addEventListener('resize', () => {
-  timelineAnchorY = null;
-  scheduleTimeline();
-});
-document.fonts?.ready.then(() => {
-  timelineAnchorY = null;
-  scheduleTimeline();
-});
+window.addEventListener('hashchange', resetTimeline);
+window.addEventListener('resize', resetTimeline);
+timelineMotion.addEventListener('change', resetTimeline);
+timeline.addEventListener('toggle', scheduleTimeline, true);
+if ('ResizeObserver' in window) {
+  const timelineResizeObserver = new ResizeObserver(scheduleTimeline);
+  timelineResizeObserver.observe(timeline);
+}
+document.fonts?.ready.then(resetTimeline);
 scheduleTimeline();
 
 document.addEventListener('click', event => {

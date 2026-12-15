@@ -1126,3 +1126,51 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
   66% { opacity: .65; transform: scale(1); filter: none; }
   82%, 100% { opacity: 1; transform: scale(1); filter: none; }
 }
+
+
+/* 일대기 표시점의 이동과 빛 */
+.timeline-dot {
+  top: 0;
+  width: var(--dot-size, 8px);
+  height: var(--dot-size, 8px);
+  background: var(--ink);
+  transform: translate3d(-50%, var(--dot-y, 0px), 0) translateY(-50%);
+  will-change: transform;
+  box-shadow: 0 0 5px #c1b49a60;
+}
+.timeline-dot::before, .timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.timeline-dot::before {
+  opacity: var(--dot-glow, 0);
+  box-shadow: 0 0 8px 2px #f7dba6b0, 0 0 20px 5px #c1b49a60;
+}
+.timeline-dot::after {
+  opacity: var(--trail-opacity, 0);
+  background: var(--ink);
+  filter: blur(2px);
+  transform: translateY(var(--trail-offset, 0px)) scale(.85);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-dot::before { animation: timeline-neon 1.8s ease-in-out infinite; }
+}
+@keyframes timeline-neon {
+  0%, 100% { filter: brightness(.85); }
+  50% { filter: brightness(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-dot { will-change: auto; }
+  .timeline-dot::after { display: none; }
+}
+
+/* 모바일 홈 요소만 위로 이동 */
+@media (max-width: 700px) {
+  #home .hero, #home h1, #home > p {
+    position: relative;
+    top: -24px;
+  }
+}
