@@ -254,3 +254,62 @@ document.addEventListener('load', event => {
   if (event.target instanceof HTMLImageElement) scheduleDetailArrows();
 }, true);
 scheduleDetailArrows();
+
+// 일대기 제목은 전체 높이를 유지하면서 글자 단위로 4초 동안 표시한다.
+const historyTitle = document.querySelector('#history .timeline > h2');
+const typingMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const historyTitleText = historyTitle.textContent.trim();
+let typingFrame = 0;
+let typingOutput = null;
+let typingCaret = null;
+
+function stopHistoryTyping() {
+  if (typingFrame) cancelAnimationFrame(typingFrame);
+  typingFrame = 0;
+  if (typingOutput) typingOutput.data = historyTitleText;
+  if (typingCaret) typingCaret.remove();
+}
+
+function startHistoryTyping() {
+  stopHistoryTyping();
+  if (location.hash !== '#history' || typingMotion.matches) return;
+  if (!typingOutput) {
+    historyTitle.textContent = '';
+    historyTitle.classList.add('timeline-title-typing');
+    historyTitle.setAttribute('aria-label', historyTitleText);
+    const reference = document.createElement('span');
+    reference.className = 'timeline-title-reference';
+    reference.setAttribute('aria-hidden', 'true');
+    reference.textContent = historyTitleText;
+    const output = document.createElement('span');
+    output.className = 'timeline-title-output';
+    output.setAttribute('aria-hidden', 'true');
+    typingOutput = document.createTextNode('');
+    output.append(typingOutput);
+    typingCaret = document.createElement('span');
+    typingCaret.className = 'timeline-caret';
+    historyTitle.append(reference, output);
+  }
+  const output = typingOutput.parentElement;
+  typingOutput.data = '';
+  output.append(typingCaret);
+  const characters = typeof Intl.Segmenter === 'function'
+    ? [...new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(historyTitleText)].map(part => part.segment)
+    : Array.from(historyTitleText);
+  let started;
+  function typeFrame(now) {
+    if (started === undefined) started = now;
+    const count = Math.min(characters.length, Math.floor((now - started) / 4000 * characters.length));
+    typingOutput.data = characters.slice(0, count).join('');
+    if (count < characters.length) typingFrame = requestAnimationFrame(typeFrame);
+    else {
+      typingFrame = 0;
+      typingCaret.remove();
+    }
+  }
+  typingFrame = requestAnimationFrame(typeFrame);
+}
+
+window.addEventListener('hashchange', startHistoryTyping);
+typingMotion.addEventListener('change', startHistoryTyping);
+startHistoryTyping();

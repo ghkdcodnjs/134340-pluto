@@ -121,7 +121,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 .cta { justify-self: center; border-radius: 4em; padding: .6em 1.3em; background: var(--ink); color: var(--space); font-size: clamp(18px, 2.2vw, 38px); font-weight: 750; }
 
 /* 2 일대기 */
-#history { padding: 24vh var(--gutter) 8vh; }
+#history { padding: 8vh var(--gutter) 8vh; }
 .timeline { position: relative; padding-left: var(--gutter); }
 .timeline::before {
   content: "";
@@ -146,8 +146,8 @@ nav a[aria-current="page"] { font-weight: 700; }
   .structure-overview > p { animation: none; }
 }
 .timeline h2 { font-size: clamp(22px, 3vw, 52px); line-height: 1.44; }
-.timeline > h2, .event { opacity: 0; transform: translateY(20px); }
-#history.is-current .timeline > h2 { animation: reveal-up .375s ease-out .5s both; }
+.event { opacity: 0; transform: translateY(20px); }
+#history.is-current .timeline > h2 { opacity: 1; transform: none; }
 #history.is-current .event { animation: reveal-up .325s ease-out both; }
 #history.is-current .event:nth-of-type(1) { animation-delay: 1.375s; }
 #history.is-current .event:nth-of-type(2) { animation-delay: 1.435s; }
@@ -258,7 +258,7 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 #structure.is-current .cutaway img { animation: structure-appear .5s ease-out .5s both; }
 #structure.is-current .cutaway > a { opacity: 0; transform: translateY(14px); animation: reveal-up .3s ease-out both; }
 #structure.is-current .cutaway > a { animation-delay: 1.05s; }
-#structure.is-current .structure-overview > p { opacity: 0; transform: translateY(14px); animation: reveal-up .3s ease-out 3.75s both; }
+#structure.is-current .structure-overview > p { opacity: 1; transform: none; animation: none; }
 #structure .cutaway { transition: filter .35s ease; }
 .cutaway a { position: absolute; z-index: 2; border-radius: 2em; background: var(--ink); color: var(--space); padding: .45em .85em; border: 2px solid var(--space); font-weight: 700; white-space: nowrap; transition: box-shadow .25s ease, filter .25s ease; }
 .cutaway a:hover, .cutaway a:focus-visible { box-shadow: 0 0 12px #c1b49a90; filter: drop-shadow(0 0 12px #c1b49a90); }
@@ -660,15 +660,15 @@ html:has(#history.is-current) { overflow-anchor: none; }
   box-shadow: 0 0 22px #c1b49ab0, 0 0 42px #c1b49a60;
 }
 
-/* 펼친 모바일 메뉴 뒤의 콘텐츠가 비치지 않도록 한다. */
+/* 펼친 모바일 메뉴 뒤의 콘텐츠가 비치도록 한다. */
 @media (max-width: 700px) {
   header:has(.toggle[aria-expanded="true"]) {
-    background: var(--space);
+    background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .toggle[aria-expanded="true"] + #navigation {
-    background: var(--space);
+    background: transparent;
     opacity: 1;
   }
 }
@@ -679,4 +679,46 @@ html:has(#history.is-current) { overflow-anchor: none; }
 }
 @media (max-width: 700px) {
   #moons [data-route="moons/styx"] { row-gap: clamp(48px, 12vw, 224px); }
+}
+
+#history .event:first-of-type { padding-top: clamp(28px, 5.333vw, 93.333px); }
+
+.timeline-title-typing { display: grid; }
+.timeline-title-reference, .timeline-title-output { grid-area: 1 / 1; }
+.timeline-title-reference { visibility: hidden; }
+.timeline-caret {
+  display: inline-block;
+  width: .065em;
+  height: .9em;
+  margin-left: .04em;
+  background: currentColor;
+  vertical-align: -.04em;
+  animation: caret-blink .8s steps(1, end) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  #structure.is-current .structure-overview > p span {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: reveal-up .325s ease-out both;
+  }
+  #structure.is-current .structure-overview > p span:nth-child(1) { animation-delay: 2.35s; }
+  #structure.is-current .structure-overview > p span:nth-child(2) { animation-delay: 3.10s; }
+  #structure.is-current .structure-overview > p span:nth-child(3) { animation-delay: 3.85s; }
+  #structure.is-current .structure-overview > p span:nth-child(4) { animation-delay: 4.60s; }
+  #structure.is-current .structure-overview > p span:nth-child(5) { animation-delay: 5.35s; }
+}
+@media (min-width: 701px) {
+  #moons [data-route="moons/nix"],
+  #moons [data-route="moons/kerberos"],
+  #moons [data-route="moons/hydra"] { column-gap: clamp(48px, 12vw, 224px); }
+}
+@media (max-width: 700px) {
+  #moons [data-route="moons/nix"],
+  #moons [data-route="moons/kerberos"],
+  #moons [data-route="moons/hydra"] { row-gap: clamp(48px, 12vw, 224px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-caret { display: none; animation: none; }
 }
