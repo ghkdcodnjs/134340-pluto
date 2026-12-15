@@ -1,36 +1,5 @@
 /* 모바일 수치 화면 */
 @media (max-width: 700px) {
-  html:has(#numbers.is-current) {
-    --header: 14vw;
-  }
-  html:has(#numbers.is-current) header {
-    height: var(--header);
-    padding-inline: 3.8vw 5vw;
-  }
-  html:has(#numbers.is-current) header .brand {
-    font-size: 6.4vw;
-  }
-  html:has(#numbers.is-current) header .toggle {
-    width: 7vw;
-    padding: 0;
-    font-size: 5.8vw;
-  }
-
-  html:has(#numbers.is-current) header .toggle[aria-expanded="false"] {
-    display: grid;
-    place-items: center;
-    font-size: 0;
-  }
-  html:has(#numbers.is-current) header .toggle[aria-expanded="false"]::before {
-    content: "";
-    width: 5vw;
-    height: 4.5vw;
-    background: linear-gradient(to bottom,
-      currentColor 0 12%, transparent 12% 44%,
-      currentColor 44% 56%, transparent 56% 88%,
-      currentColor 88% 100%);
-  }
-
   #numbers .metrics {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -122,7 +91,7 @@
   #numbers .metrics .metric[data-metric="13"] { --fs: 9.3vw; }
   #numbers .metrics .metric[data-metric="11"] { --x: 2.2vw; --w: 26.7vw; }
   #numbers .metrics .metric[data-metric="12"] { --x: 32.5vw; --w: 24.2vw; }
-  #numbers .metrics .metric[data-metric="13"] { --x: 60.9vw; --w: 25.8vw; }
+  #numbers .metrics .metric[data-metric="13"] { --x: 60.9vw; --w: 26.8vw; }
   #numbers .metrics .metric:is([data-metric="14"], [data-metric="15"], [data-metric="16"]) {
     --row: 8; --mt: 2.8vw; --h: 21vw; --fs: 8.6vw;
     --unit: 2.8vw; --label: 3.7vw; --pad: 2.6vw;
@@ -198,10 +167,10 @@
     padding-bottom: calc(var(--pad) + 1.5vw);
   }
   #numbers .metrics .metric:is([data-metric="1"], [data-metric="2"]) .unit {
-    margin-bottom: 1.9vw;
+    margin-bottom: 1.1vw;
   }
   #numbers .metrics .metric[data-metric="1"] .unit {
-    margin-bottom: 3.4vw;
+    margin-bottom: 2.6vw;
   }
   #numbers .metrics .metric:is([data-metric="14"], [data-metric="15"], [data-metric="16"]) .unit {
     margin-bottom: .2vw;
