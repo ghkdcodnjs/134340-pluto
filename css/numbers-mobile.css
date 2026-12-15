@@ -95,7 +95,7 @@
     --fs: 15.2vw;
   }
   #numbers .metrics .metric[data-metric="6"] {
-    --row: 4; --x: 52.6vw; --w: 35vw; --h: 32vw; --mt: 5.3vw;
+    --row: 4; --x: 52.6vw; --w: 35vw; --h: 33.8vw; --mt: 4.5vw;
     --fs: 14.2vw;
   }
   #numbers .metrics .metric[data-metric="7"] {
@@ -103,7 +103,7 @@
     --fs: 15.2vw;
   }
   #numbers .metrics .metric[data-metric="8"] {
-    --row: 5; --x: 53vw; --w: 42.5vw; --h: 33.5vw; --mt: 5.5vw;
+    --row: 5; --x: 53vw; --w: 42.5vw; --h: 34.3vw; --mt: 4.8vw;
     --fs: 14.5vw;
   }
   #numbers .metrics .metric[data-metric="9"] {
@@ -198,10 +198,13 @@
     padding-bottom: calc(var(--pad) + 1.5vw);
   }
   #numbers .metrics .metric:is([data-metric="1"], [data-metric="2"]) .unit {
-    margin-bottom: 3.5vw;
+    margin-bottom: 2.7vw;
   }
   #numbers .metrics .metric[data-metric="1"] .unit {
-    margin-bottom: 5vw;
+    margin-bottom: 4.2vw;
+  }
+  #numbers .metrics .metric:is([data-metric="14"], [data-metric="15"], [data-metric="16"]) .unit {
+    margin-bottom: .2vw;
   }
   #numbers .metrics .metric[data-metric="1"] dt { gap: .8em; }
   #numbers .metrics .metric[data-metric="1"] .mass-dot {
