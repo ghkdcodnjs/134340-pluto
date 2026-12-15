@@ -21,11 +21,28 @@ function setMenu(open) {
   menuButton.textContent = open ? '×' : '☰';
 }
 
+// 제목의 원을 매번 다른 순서로 점멸시킨다.
+function prepareHomeSignals() {
+  const title = document.querySelector('#home h1');
+  const dots = [...title.querySelectorAll('.title-dots circle')];
+  const order = dots.map((_, index) => index);
+  for (let index = order.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [order[index], order[other]] = [order[other], order[index]];
+  }
+  dots.forEach((dot, index) => {
+    dot.style.setProperty('--signal-delay', (order[index] / Math.max(1, dots.length - 1) * 3.45).toFixed(3) + 's');
+    dot.classList.toggle('signal-bright', Math.random() < .22);
+  });
+  title.classList.add('signals-ready');
+}
+
 function showRoute(moveFocus = false) {
   const route = location.hash.slice(1);
   const [sectionId] = route.split('/');
   const section = sections.find(item => item.id === sectionId) || sections[0];
   const detail = detailScreens.find(item => item.dataset.route === route);
+  if (section.id === 'home' && !section.classList.contains('is-current')) prepareHomeSignals();
 
   for (const item of sections) item.classList.toggle('is-current', item === section);
   for (const item of detailScreens) item.hidden = item !== detail;
