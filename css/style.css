@@ -491,10 +491,6 @@ tbody th { padding: 1.04em .3em; }
 .air-composition-label.nitrogen { font-size: 3em; }
 .air-composition-label.methane,
 .air-composition-label.carbon-monoxide { font-size: 2em; }
-.detail-screen[data-route="structure/atmosphere-2"] .detail-visual figcaption h2 {
-  position: relative;
-  top: -60px;
-}
 .hotspot-image {
   position: relative;
   display: block;
@@ -662,4 +658,25 @@ html:has(#history.is-current) { overflow-anchor: none; }
 }
 .cta:focus-visible, .cta:active {
   box-shadow: 0 0 22px #c1b49ab0, 0 0 42px #c1b49a60;
+}
+
+/* 펼친 모바일 메뉴 뒤의 콘텐츠가 비치지 않도록 한다. */
+@media (max-width: 700px) {
+  header:has(.toggle[aria-expanded="true"]) {
+    background: var(--space);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .toggle[aria-expanded="true"] + #navigation {
+    background: var(--space);
+    opacity: 1;
+  }
+}
+
+/* 스틱스 제목과 첫 설명 사이의 간격을 두 배로 늘린다. */
+@media (min-width: 701px) {
+  #moons [data-route="moons/styx"] { column-gap: clamp(48px, 12vw, 224px); }
+}
+@media (max-width: 700px) {
+  #moons [data-route="moons/styx"] { row-gap: clamp(48px, 12vw, 224px); }
 }
