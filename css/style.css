@@ -732,3 +732,112 @@ html:has(#history.is-current) { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
   .timeline-caret { display: none; animation: none; }
 }
+
+/* 위성 사진 확대경 */
+#moons .moon-magnifier {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  margin: 0 auto 1.2rem;
+}
+#moons .moon-magnifier > img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+}
+.moon-lens {
+  position: absolute;
+  z-index: 3;
+  width: clamp(110px, 13vw, 180px);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background-color: var(--space);
+  background-repeat: no-repeat;
+  box-shadow: 0 0 12px #0009;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  visibility: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  .moon-magnifier.is-magnifying .moon-lens { visibility: visible; }
+}
+@media (max-width: 700px) {
+  #moons .moon-magnifier { width: min(72%, 300px); }
+}
+
+/* 상세 화면 이동 버튼 */
+.detail-arrow { width: 66px; height: 66px; font-size: 45px; }
+.detail-prev, .detail-next { z-index: 4; }
+@keyframes arrow-spring-left {
+  0%, 100% { translate: 0 0; }
+  35% { translate: -12px 0; }
+  60% { translate: 4px 0; }
+  80% { translate: -3px 0; }
+}
+@keyframes arrow-spring-right {
+  0%, 100% { translate: 0 0; }
+  35% { translate: 12px 0; }
+  60% { translate: -4px 0; }
+  80% { translate: 3px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail-prev:hover, .detail-prev:focus-visible, .detail-prev:active { animation: arrow-spring-left .65s ease-out; }
+  .detail-next:hover, .detail-next:focus-visible, .detail-next:active { animation: arrow-spring-right .65s ease-out; }
+}
+
+/* 분광 범례의 설명 버튼 */
+.spectrum-plus {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--space);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--space);
+  font-size: 20px;
+  line-height: 1;
+}
+.spectrum-plus::before { content: "+"; }
+.spectrum-trigger[aria-pressed="true"] .spectrum-plus::before { content: "−"; }
+.spectrum-trigger:hover img, .spectrum-trigger:focus-visible img,
+.spectrum-trigger[aria-pressed="true"] img { filter: none; }
+.spectrum-trigger:hover .spectrum-plus, .spectrum-trigger:focus-visible .spectrum-plus {
+  box-shadow: 0 0 12px #c1b49a90;
+}
+
+/* 숫자는 위아래로 보이도록 두고 좌우 경계만 잘라낸다. */
+#numbers .metric-mix .mix-digit,
+#numbers .metric-mix .mix-superscript {
+  text-align: center;
+  clip-path: inset(-1em 0);
+}
+
+/* 비교표의 선택 전 천체 표시 */
+thead .compare-planet {
+  display: block;
+  width: 90%;
+  aspect-ratio: 1;
+  margin: 2vw auto;
+  border-radius: 50%;
+  background: var(--ink);
+}
+thead .compare-planet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0;
+  opacity: 0;
+}
+thead th.selected .compare-planet { background: transparent; }
+thead th.selected .compare-planet img { opacity: 1; filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  thead .compare-planet img { transition: none; }
+}

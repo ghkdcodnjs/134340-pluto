@@ -255,7 +255,7 @@ const detailPositionObserver = new ResizeObserver(scheduleDetailArrows);
 function positionDetailArrows() {
   arrowFrame = 0;
   const screen = detailScreens.find(item => !item.hidden && /^(moons|structure)\//.test(item.dataset.route));
-  const visual = screen?.querySelector('.hotspot-image, .air-composition-stage, .detail-visual > img');
+  const visual = screen?.querySelector('.hotspot-image, .air-composition-stage, .moon-magnifier, .detail-visual > img');
   if (observedVisual !== visual) {
     detailPositionObserver.disconnect();
     observedVisual = visual || null;
@@ -349,3 +349,26 @@ function startHistoryTyping() {
 window.addEventListener('hashchange', startHistoryTyping);
 typingMotion.addEventListener('change', startHistoryTyping);
 startHistoryTyping();
+
+// 위성 사진의 실제 표시 크기에 맞춰 확대 영역을 이동한다.
+for (const figure of document.querySelectorAll('.moon-magnifier')) {
+  const image = figure.querySelector('img');
+  const lens = figure.querySelector('.moon-lens');
+  figure.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const bounds = image.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (!bounds.width || !bounds.height || x < 0 || y < 0 || x > bounds.width || y > bounds.height) return;
+    const zoom = 2.5;
+    const radius = lens.offsetWidth / 2;
+    lens.style.left = x + 'px';
+    lens.style.top = y + 'px';
+    lens.style.backgroundImage = 'url("' + image.currentSrc + '")';
+    lens.style.backgroundSize = bounds.width * zoom + 'px ' + bounds.height * zoom + 'px';
+    lens.style.backgroundPosition = (radius - x * zoom) + 'px ' + (radius - y * zoom) + 'px';
+    figure.classList.add('is-magnifying');
+  });
+  figure.addEventListener('pointerleave', () => figure.classList.remove('is-magnifying'));
+  figure.addEventListener('pointercancel', () => figure.classList.remove('is-magnifying'));
+}
