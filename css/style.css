@@ -1279,10 +1279,6 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 #structure .air-composition-label.carbon-monoxide { left: 54%; top: 48%; }
 #structure .air-composition-label.nitrogen { left: 12%; bottom: 22%; }
 #structure .air-composition-label.nitrogen .label-value { font-size: 1.18em; }
-#home .cta { top: 5px; }
-@media (max-width: 700px) {
-  #home .cta { top: -46px; }
-}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   #home .cta:hover .cta-arrow { animation-duration: 1s; }
 }
