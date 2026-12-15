@@ -130,7 +130,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 .cta { justify-self: center; border-radius: 4em; padding: .6em 1.3em; background: var(--ink); color: var(--space); font-size: clamp(18px, 2.2vw, 38px); font-weight: 750; }
 
 /* 2 일대기 */
-#history { padding: 8vh var(--gutter) 8vh; }
+#history { padding: 10vh var(--gutter) 8vh; }
 .timeline { position: relative; padding-left: var(--gutter); }
 .timeline::before {
   content: "";
@@ -713,11 +713,11 @@ html:has(#history.is-current) { overflow-anchor: none; }
     transform: translateY(18px);
     animation: reveal-up .325s ease-out both;
   }
-  #structure.is-current .structure-overview > p span:nth-child(1) { animation-delay: 2.35s; }
-  #structure.is-current .structure-overview > p span:nth-child(2) { animation-delay: 3.10s; }
-  #structure.is-current .structure-overview > p span:nth-child(3) { animation-delay: 3.85s; }
-  #structure.is-current .structure-overview > p span:nth-child(4) { animation-delay: 4.60s; }
-  #structure.is-current .structure-overview > p span:nth-child(5) { animation-delay: 5.35s; }
+  #structure.is-current .structure-overview > p span:nth-child(1) { animation-delay: 1.35s; }
+  #structure.is-current .structure-overview > p span:nth-child(2) { animation-delay: 2.10s; }
+  #structure.is-current .structure-overview > p span:nth-child(3) { animation-delay: 2.85s; }
+  #structure.is-current .structure-overview > p span:nth-child(4) { animation-delay: 3.60s; }
+  #structure.is-current .structure-overview > p span:nth-child(5) { animation-delay: 4.35s; }
 }
 @media (min-width: 701px) {
   #moons [data-route="moons/nix"],
