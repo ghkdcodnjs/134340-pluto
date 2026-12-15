@@ -259,11 +259,13 @@ scheduleDetailArrows();
 const historyTitle = document.querySelector('#history .timeline > h2');
 const typingMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const historyTitleText = historyTitle.textContent.trim();
+const historyTimeline = historyTitle.closest('.timeline');
 let typingFrame = 0;
 let typingOutput = null;
 let typingCaret = null;
 
 function stopHistoryTyping() {
+  historyTimeline.classList.remove('is-typed');
   if (typingFrame) cancelAnimationFrame(typingFrame);
   typingFrame = 0;
   if (typingOutput) typingOutput.data = historyTitleText;
@@ -272,7 +274,11 @@ function stopHistoryTyping() {
 
 function startHistoryTyping() {
   stopHistoryTyping();
-  if (location.hash !== '#history' || typingMotion.matches) return;
+  if (location.hash !== '#history') return;
+  if (typingMotion.matches) {
+    historyTimeline.classList.add('is-typed');
+    return;
+  }
   if (!typingOutput) {
     historyTitle.textContent = '';
     historyTitle.classList.add('timeline-title-typing');
@@ -305,6 +311,7 @@ function startHistoryTyping() {
     else {
       typingFrame = 0;
       typingCaret.remove();
+      historyTimeline.classList.add('is-typed');
     }
   }
   typingFrame = requestAnimationFrame(typeFrame);

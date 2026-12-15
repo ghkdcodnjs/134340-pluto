@@ -146,19 +146,24 @@ nav a[aria-current="page"] { font-weight: 700; }
   .structure-overview > p { animation: none; }
 }
 .timeline h2 { font-size: clamp(22px, 3vw, 52px); line-height: 1.44; }
-.event { opacity: 0; transform: translateY(20px); }
 #history.is-current .timeline > h2 { opacity: 1; transform: none; }
-#history.is-current .event { animation: reveal-up .325s ease-out both; }
-#history.is-current .event:nth-of-type(1) { animation-delay: 1.375s; }
-#history.is-current .event:nth-of-type(2) { animation-delay: 1.435s; }
-#history.is-current .event:nth-of-type(3) { animation-delay: 1.495s; }
-#history.is-current .event:nth-of-type(4) { animation-delay: 1.555s; }
-#history.is-current .event:nth-of-type(5) { animation-delay: 1.615s; }
-#history.is-current .event:nth-of-type(6) { animation-delay: 1.675s; }
-#history.is-current .event:nth-of-type(7) { animation-delay: 1.735s; }
-#history.is-current .event:nth-of-type(8) { animation-delay: 1.795s; }
+@media (prefers-reduced-motion: no-preference) {
+  #history.is-current .timeline:not(.is-typed) .event { visibility: hidden; }
+  #history.is-current .timeline.is-typed .event { animation: event-reveal .325s ease-out both; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(2) { animation-delay: .06s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(3) { animation-delay: .12s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(4) { animation-delay: .18s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(5) { animation-delay: .24s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(6) { animation-delay: .30s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(7) { animation-delay: .36s; }
+  #history.is-current .timeline.is-typed .event:nth-of-type(8) { animation-delay: .42s; }
+}
+@keyframes event-reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
-.event { padding-block: clamp(84px, 16vw, 280px) 0; }
+.event { padding-block: clamp(56px, 11vw, 196px) 0; }
 .event-head, .portraits { display: flex; align-items: center; justify-content: space-between; gap: 1vw; }
 summary.event-head { cursor: pointer; list-style: none; transition: filter .25s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -660,16 +665,17 @@ html:has(#history.is-current) { overflow-anchor: none; }
   box-shadow: 0 0 22px #c1b49ab0, 0 0 42px #c1b49a60;
 }
 
-/* 펼친 모바일 메뉴 뒤의 콘텐츠가 비치도록 한다. */
+/* 모바일 메뉴에 헤더와 같은 반투명 배경과 블러를 적용한다. */
 @media (max-width: 700px) {
   header:has(.toggle[aria-expanded="true"]) {
-    background: transparent;
+    background: rgb(28 8 11 / 74%);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .toggle[aria-expanded="true"] + #navigation {
-    background: transparent;
-    opacity: 1;
+    background: rgb(28 8 11 / 74%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 }
 
