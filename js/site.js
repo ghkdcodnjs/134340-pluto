@@ -1,3 +1,15 @@
+// 페이지 진입과 새로고침 시 이전 스크롤 위치를 복원하지 않는다.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+function resetPageScroll() {
+  window.scrollTo(0, 0);
+}
+
+// 해시 대상과 브라우저의 초기 위치 처리가 끝난 뒤에도 맨 위를 유지한다.
+window.addEventListener('pageshow', () => {
+  requestAnimationFrame(() => requestAnimationFrame(resetPageScroll));
+});
+
 const navigation = document.querySelector('#navigation');
 const menuButton = document.querySelector('.toggle');
 const sections = [...document.querySelectorAll('main > section')];
@@ -30,7 +42,8 @@ function showRoute(moveFocus = false) {
     const target = detail?.querySelector('h2') || section;
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    resetPageScroll();
+    requestAnimationFrame(resetPageScroll);
   }
 }
 
