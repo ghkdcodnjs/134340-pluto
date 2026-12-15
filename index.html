@@ -7,69 +7,52 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/site.js" defer></script>
 <style>
-#numbers .metrics { container-type: inline-size; }
 #numbers .metric-mass {
-  grid-column: 1 / -1;
+  justify-self: start;
+  grid-template-columns: max-content max-content max-content;
+  grid-template-rows: auto;
+  column-gap: .06em;
+  padding: .1em;
+}
+#numbers .metric-mass dt {
   display: grid;
-  grid-template-columns: 13% minmax(0, 1fr) 6%;
-  grid-template-rows: 1fr;
-  column-gap: 4%;
-  align-items: end;
-  aspect-ratio: 2478 / 652;
-  padding: 3.6% 4%;
-  border-radius: 1.8cqw;
-  background: #2d1a1d;
-  min-width: 0;
-}
-#numbers .mass-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  align-self: stretch;
-  min-height: 0;
-  font-size: 4.5cqw;
+  grid-area: 1 / 1;
+  justify-items: center;
+  align-self: center;
+  gap: .18em;
+  margin-inline-end: .35em;
+  font-size: max(12px, .22em);
   line-height: 1;
-  font-weight: 700;
 }
-#numbers .mass-label .metric-icon {
-  width: 100%;
-  height: auto;
+#numbers .metric-mass .metric-icon {
+  grid-area: auto;
+  justify-self: center;
+  height: 2.15em;
   max-width: none;
-  max-height: 66%;
-  object-fit: contain;
   transform: none;
 }
 #numbers .metric-mass .metric-number {
   grid-area: 1 / 2;
-  align-self: end;
-  justify-self: start;
-  font-size: 23cqw;
-  line-height: .88;
-  font-weight: 300;
-  letter-spacing: -.055em;
-  white-space: nowrap;
+  align-self: baseline;
+  line-height: .9;
+  letter-spacing: -.045em;
+  word-spacing: -.18em;
 }
-#numbers .metric-mass .metric-number > .mass-static,
-#numbers .metric-mass .metric-final,
-#numbers .metric-mass .metric-mix {
-  display: flex;
-  align-items: baseline;
-  letter-spacing: inherit;
-}
-#numbers .metric-mass .metric-mix > span { white-space: pre; }
-#numbers .metric-mass .mass-exponent {
-  font-size: .56em;
-  line-height: 1;
-  align-self: flex-start;
-  letter-spacing: -.04em;
+#numbers .metric-mass .mix-superscript {
+  display: inline-block;
+  width: auto;
+  margin-left: 0;
+  transform: translateY(-.045em);
 }
 #numbers .metric-mass .unit {
   grid-area: 1 / 3;
-  align-self: end;
-  justify-self: start;
-  font-size: 5.5cqw;
+  align-self: baseline;
+  font-size: max(12px, .25em);
   line-height: 1;
+}
+#numbers .metric-mass .unit span {
+  display: inline-block;
+  transform: translateY(.07em);
 }
 </style>
 </head>
@@ -377,9 +360,9 @@
 <section id="numbers" aria-label="숫자로 보는 명왕성">
 <dl class="metrics">
 <div class="metric metric-mass">
-<dt class="mass-label"><span>질량</span><img class="metric-icon" src="images/5-4.png" alt=""></dt>
-<dd class="metric-number" data-mass-value="1.3 × 10²²"><span class="mass-static"><span>1.3 × 10</span><span class="mass-exponent">22</span></span></dd>
-<dd class="unit">kg</dd>
+<dt>질량<img class="metric-icon" src="images/5-4.png" alt=""></dt>
+<dd class="metric-number">1.3 × 10<span class="mix-superscript">²</span><span class="mix-superscript">²</span></dd>
+<dd class="unit">k<span>g</span></dd>
 </div>
 <div class="metric">
 <dt>부피</dt>
