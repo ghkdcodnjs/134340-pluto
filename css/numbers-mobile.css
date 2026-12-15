@@ -1,0 +1,162 @@
+/* 모바일 수치 화면 */
+@media (max-width: 700px) {
+  html:has(#numbers.is-current) header {
+    --header: clamp(54px, 11.4vw, 76px);
+    height: var(--header);
+    padding-inline: 4.3vw;
+  }
+  html:has(#numbers.is-current) header .brand {
+    font-size: 7.2vw;
+  }
+  html:has(#numbers.is-current) header .toggle {
+    font-size: 5.8vw;
+    width: 9vw;
+    padding: 0;
+  }
+  #numbers .metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4vw 4.5vw;
+    align-content: start;
+    align-items: stretch;
+    padding: 7vw 4.8vw 5.5vw;
+    width: 100%;
+  }
+  #numbers .metric-row {
+    display: contents;
+  }
+  #numbers .metrics .metric[data-metric] {
+    --number-size: 16.5vw;
+    --label-size: 4.5vw;
+    --card-height: 29.2vw;
+    display: grid;
+    grid-column: span 3;
+    grid-template-columns: minmax(0, max-content) max-content;
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: baseline;
+    justify-content: start;
+    justify-self: stretch;
+    column-gap: .025em;
+    row-gap: .75vw;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: var(--card-height);
+    margin: 0;
+    padding: 2.8vw 3.1vw;
+    border-radius: 3.5vw;
+    font-size: var(--number-size);
+    line-height: 1;
+    background: rgb(193 180 154 / 10%);
+  }
+  #numbers .metrics .metric[data-metric="1"],
+  #numbers .metrics .metric[data-metric="2"] {
+    grid-column: span 6;
+    --number-size: 26vw;
+    --label-size: 6.1vw;
+    --card-height: 46vw;
+    padding: 3.6vw 4vw;
+    border-radius: 4vw;
+    row-gap: .7vw;
+  }
+  #numbers .metrics .metric[data-metric="2"] {
+    --number-size: 24vw;
+    --card-height: 41.2vw;
+    width: 92%;
+    justify-self: start;
+  }
+  #numbers .metrics .metric[data-metric="9"],
+  #numbers .metrics .metric[data-metric="10"] {
+    --number-size: 13.8vw;
+    --label-size: 4vw;
+    --card-height: 26vw;
+    padding: 2.7vw 2.7vw;
+  }
+  #numbers .metrics .metric:is([data-metric="11"], [data-metric="12"], [data-metric="13"], [data-metric="14"], [data-metric="15"], [data-metric="16"]) {
+    grid-column: span 2;
+    --number-size: 11.8vw;
+    --label-size: 3.35vw;
+    --card-height: 24vw;
+    padding: 2.5vw 2.1vw;
+    border-radius: 3vw;
+  }
+  #numbers .metrics .metric:is([data-metric="6"], [data-metric="10"]) {
+    width: 80%;
+  }
+  /* 기준 화면의 마지막 두 줄은 각각 세 항목이다. */
+  #numbers .metric[data-metric="11"] { order: 11; }
+  #numbers .metric[data-metric="12"] { order: 12; }
+  #numbers .metric[data-metric="13"] { order: 13; }
+  #numbers .metric[data-metric="14"] { order: 14; }
+  #numbers .metric[data-metric="15"] { order: 15; }
+  #numbers .metric[data-metric="16"] { order: 16; }
+  #numbers .metric[data-metric="1"] { order: 1; }
+  #numbers .metric[data-metric="2"] { order: 2; }
+  #numbers .metric[data-metric="3"] { order: 3; }
+  #numbers .metric[data-metric="4"] { order: 4; }
+  #numbers .metric[data-metric="5"] { order: 5; }
+  #numbers .metric[data-metric="6"] { order: 6; }
+  #numbers .metric[data-metric="7"] { order: 7; }
+  #numbers .metric[data-metric="8"] { order: 8; }
+  #numbers .metric[data-metric="9"] { order: 9; }
+  #numbers .metric[data-metric="10"] { order: 10; }
+  #numbers .metrics .metric[data-metric] dt {
+    grid-area: 1 / 1 / 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    justify-items: initial;
+    gap: .4em;
+    margin: 0;
+    font-size: var(--label-size);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  #numbers .metrics .metric[data-metric] dt .metric-icon {
+    display: block;
+    width: auto;
+    height: 1.65em;
+    max-width: 2.2em;
+    object-fit: contain;
+    transform: none;
+    align-self: center;
+  }
+  #numbers .metrics .metric[data-metric] .metric-number {
+    grid-area: 2 / 1;
+    display: grid;
+    align-self: baseline;
+    font-size: 1em;
+    line-height: .95;
+    letter-spacing: -.045em;
+    word-spacing: -.18em;
+    white-space: nowrap;
+  }
+  #numbers .metrics .metric[data-metric] .metric-number > * {
+    font-size: 1em;
+  }
+  #numbers .metrics .metric[data-metric] :is(.metric-base, .mass-base) {
+    font-size: 1em;
+    transform: none;
+  }
+  #numbers .metrics .metric[data-metric] .unit {
+    grid-area: 2 / 2;
+    display: block;
+    align-self: baseline;
+    margin: 0;
+    font-size: .24em;
+    line-height: 1;
+  }
+  #numbers .metrics .metric[data-metric] .metric-unit {
+    display: inline-block;
+    font-size: 1em;
+  }
+  #numbers .metrics .metric[data-metric] .mix-superscript {
+    font-size: .7em;
+    vertical-align: top;
+    transform: none;
+  }
+  #numbers .metrics .metric[data-metric="1"] .mass-dot {
+    transform: none;
+  }
+}
