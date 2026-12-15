@@ -88,7 +88,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 }
 #home h1 img { width: 100%; height: auto; }
 .hero { width: min(76%, 36svh, 430px); }
-#home.is-current .hero { animation: hero-arrive .7s ease-out .5s both, hero-drift 4s ease-in-out 2.4s infinite; }
+#home.is-current .hero { animation: hero-arrive .7s ease-out .5s both, hero-drift 4s ease-in-out .95s infinite; }
 #home.is-current h1 img { opacity: 0; transform: translateY(18px); animation: reveal-up .375s ease-out 1.7s both; }
 #home.is-current h1 img + img { animation-delay: 2.45s; }
 #home p span, #structure-overview p span { display: block; }
@@ -158,7 +158,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 #history.is-current .event:nth-of-type(7) { animation-delay: 1.735s; }
 #history.is-current .event:nth-of-type(8) { animation-delay: 1.795s; }
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
-.event { padding-block: clamp(104px, 20vw, 340px) 0; }
+.event { padding-block: clamp(84px, 16vw, 280px) 0; }
 .event-head, .portraits { display: flex; align-items: center; justify-content: space-between; gap: 1vw; }
 summary.event-head { cursor: pointer; list-style: none; transition: filter .25s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -257,9 +257,7 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 .cutaway img { width: 100%; }
 #structure.is-current .cutaway img { animation: structure-appear .5s ease-out .5s both; }
 #structure.is-current .cutaway > a { opacity: 0; transform: translateY(14px); animation: reveal-up .3s ease-out both; }
-#structure.is-current .cutaway > a:nth-of-type(1) { animation-delay: 1.5s; }
-#structure.is-current .cutaway > a:nth-of-type(2) { animation-delay: 2.25s; }
-#structure.is-current .cutaway > a:nth-of-type(3) { animation-delay: 3s; }
+#structure.is-current .cutaway > a { animation-delay: 1.05s; }
 #structure.is-current .structure-overview > p { opacity: 0; transform: translateY(14px); animation: reveal-up .3s ease-out 3.75s both; }
 #structure .cutaway { transition: filter .35s ease; }
 .cutaway a { position: absolute; z-index: 2; border-radius: 2em; background: var(--ink); color: var(--space); padding: .45em .85em; border: 2px solid var(--space); font-weight: 700; white-space: nowrap; transition: box-shadow .25s ease, filter .25s ease; }
@@ -536,7 +534,7 @@ tbody th { padding: 1.04em .3em; }
 @media (hover: hover) {
   .hotspot:hover {
     transform: translate(-50%, -50%) scale(1.12);
-    box-shadow: 0 0 0 3px #c1b49a65, 0 0 18px #c1b49a90;
+    box-shadow: 0 0 18px #c1b49a90;
   }
 }
 .hotspot:focus-visible {
@@ -645,4 +643,23 @@ html:has(#history.is-current) { overflow-anchor: none; }
     position: absolute;
     inset: -12px;
   }
+}
+
+/* 터치 화면에서도 선택한 단면 버튼의 빛을 표시한다. */
+@media (hover: none), (pointer: coarse) {
+  .hotspot:active, .hotspot[aria-pressed="true"] {
+    box-shadow: 0 0 18px #c1b49ab0;
+  }
+}
+.hotspot:focus-visible {
+  outline: 2px solid var(--space);
+  outline-offset: -4px;
+  box-shadow: 0 0 18px #c1b49a90;
+}
+.cta { transition: box-shadow .25s ease; }
+@media (hover: hover) {
+  .cta:hover { box-shadow: 0 0 22px #c1b49ab0, 0 0 42px #c1b49a60; }
+}
+.cta:focus-visible, .cta:active {
+  box-shadow: 0 0 22px #c1b49ab0, 0 0 42px #c1b49a60;
 }
