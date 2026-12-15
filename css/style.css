@@ -530,15 +530,18 @@ tbody th { padding: 1.04em .3em; }
   line-height: 1;
   transform: translate(-50%, -50%);
   cursor: pointer;
-  box-shadow: 0 0 0 1px #c1b49a90;
+  box-shadow: none;
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
-.hotspot:hover,
-.hotspot:focus-visible,
-.hotspot[aria-pressed="true"] {
-  outline: none;
-  transform: translate(-50%, -50%) scale(1.12);
-  box-shadow: 0 0 0 3px #c1b49a65, 0 0 18px #c1b49a90;
+@media (hover: hover) {
+  .hotspot:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 0 0 3px #c1b49a65, 0 0 18px #c1b49a90;
+  }
+}
+.hotspot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 .spectrum-trigger {
   display: block;
@@ -587,9 +590,8 @@ tbody th { padding: 1.04em .3em; }
   #structure .structure-overview > p { font-size: 1.5rem; }
 }
 @media (max-width: 700px) {
-  #compare thead button { border-radius: 1.5em; }
   #compare .compare-mobile-break { display: initial; }
-  #structure .cutaway > a { font-size: clamp(22px, 6vw, 30px); }
+  #structure .cutaway > a { font-size: clamp(19px, 5.1vw, 26px); border-width: 3px; }
   #structure .cutaway > a:nth-of-type(1) { left: 38%; }
   #structure .cutaway > a[href*="surface"] { left: 65%; }
   #structure .cutaway > a:last-child { top: 37%; }
@@ -606,3 +608,10 @@ tbody th { padding: 1.04em .3em; }
   #structure .air-composition-label.methane { top: 8%; right: 8%; }
   #structure .air-composition-label.carbon-monoxide { top: 39%; right: 0; }
 }
+
+
+#compare thead button { border-radius: .2em; }
+.orbit-styx .moon > span,
+.orbit-nix .moon > span,
+.orbit-kerberos .moon > span,
+.orbit-hydra .moon > span { margin-top: .12em; }
