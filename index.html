@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/site.js" defer></script>
 <style>
-#numbers .metric-mass {
+#numbers .metric {
   justify-self: start;
   grid-template-columns: max-content max-content max-content;
   grid-template-rows: auto;
   column-gap: .06em;
   padding: calc(.2em + 8px);
 }
-#numbers .metric-mass dt {
+#numbers .metric dt {
   display: grid;
   grid-area: 1 / 1;
   justify-items: center;
@@ -23,87 +23,87 @@
   margin-inline-end: .35em;
   font-size: max(12px, .22em);
   line-height: 1;
+  white-space: nowrap;
 }
-#numbers .metric-mass .metric-icon {
+#numbers .metric dt .metric-icon {
   grid-area: auto;
   justify-self: center;
+  align-self: end;
+  width: auto;
   height: 2.15em;
   max-width: none;
   transform: none;
 }
-#numbers .metric-mass .metric-number {
+#numbers .metric .metric-number {
+  display: grid;
   grid-area: 1 / 2;
   align-self: end;
+  align-items: end;
   line-height: .9;
   letter-spacing: -.045em;
   word-spacing: -.18em;
 }
-#numbers .metric-mass .mix-superscript {
+#numbers .metric .metric-number > * {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+#numbers .metric .metric-number > .metric-reference,
+#numbers .metric .metric-number > .metric-static,
+#numbers .metric .metric-number > .mass-value,
+#numbers .metric .metric-number > .metric-final,
+#numbers .metric .metric-number > .metric-mix {
+  font-size: .77em;
+  letter-spacing: -.045em;
+  word-spacing: -.18em;
+}
+#numbers .metric .metric-number > .metric-mix { position: static; }
+#numbers .metric .metric-base,
+#numbers .metric .mass-base,
+#numbers .metric .metric-final > span:not(.mix-superscript),
+#numbers .metric .metric-mix > span:not(.mix-superscript) {
+  display: inline-block;
+  font-size: 1.06em;
+  transform: translateY(5px);
+}
+#numbers .metric .mix-superscript {
   display: inline-block;
   width: auto;
   margin-left: 0;
   transform: translateY(-.045em);
 }
-#numbers .metric-mass .unit {
+#numbers .metric .unit {
+  display: grid;
   grid-area: 1 / 3;
-  align-self: baseline;
-  font-size: max(12px, .25em);
-  line-height: 1;
-}
-/* 실제 수치와 단위 너비에 맞춰 카드 배치 */
-#numbers .metric-mass .metric-number {
-  display: grid;
-  align-items: end;
-}
-#numbers .metric-mass .metric-number > * {
-  grid-area: 1 / 1;
-  align-self: end;
-}
-#numbers .metric-mass .metric-number > .metric-reference,
-#numbers .metric-mass .metric-number > .mass-value,
-#numbers .metric-mass .metric-number > .metric-final,
-#numbers .metric-mass .metric-number > .metric-mix {
-  font-size: .77em;
-  letter-spacing: -.045em;
-  word-spacing: -.18em;
-}
-#numbers .metric-mass .metric-number > .metric-mix {
-  position: static;
-}
-#numbers .metric-mass .metric-final > span:nth-child(2),
-#numbers .metric-mass .metric-mix > span:nth-child(2),
-#numbers .metric-mass .mass-dot {
-  transform: translate(-2px, 5px);
-}
-#numbers .metric-mass .unit {
-  display: grid;
   align-self: end;
   align-items: end;
   margin-inline-start: .01em;
+  font-size: max(12px, .25em);
+  line-height: 1;
 }
-#numbers .metric-mass .mass-unit {
+#numbers .metric .metric-unit {
   grid-area: 1 / 1;
   align-self: end;
   display: inline-block;
   font-size: .77em;
-  transform: none;
 }
-#numbers .metric-mass .mass-unit > span {
+#numbers .metric-mass .mass-dot {
   display: inline-block;
-  transform: none;
-}
-#numbers .metric-mass .mass-base,
-#numbers .metric-mass .metric-final > span:not(.mix-superscript),
-#numbers .metric-mass .metric-mix > span:not(.mix-superscript) {
-  font-size: 1.06em;
-  transform: translateY(5px);
+  transform: translateX(-2px);
 }
 #numbers .metric-mass .metric-final > span:nth-child(2):not(.mix-superscript),
 #numbers .metric-mass .metric-mix > span:nth-child(2):not(.mix-superscript) {
-  transform: translate(-3px, 5px);
+  transform: translate(-2px, 5px);
 }
-#numbers .metric-mass .mass-unit {
-  transform: translateY(5px);
+@media (min-width: 701px) and (max-width: 1000px) {
+  #numbers .metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #numbers .metric:nth-child(n) { grid-column: span 2; font-size: 4.5vw; }
+  #numbers .metric:nth-child(-n+8) { grid-column: span 3; font-size: 7vw; }
+  #numbers .metric:nth-child(-n+2) { grid-column: span 6; font-size: 12vw; }
+}
+@media (max-width: 700px) {
+  #numbers .metrics { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #numbers .metric:nth-child(n) { grid-column: span 1; font-size: clamp(34px, 9vw, 60px); }
+  #numbers .metric:nth-child(-n+2) { font-size: clamp(42px, 12vw, 76px); }
 }
 </style>
 </head>
@@ -413,97 +413,82 @@
 <div class="metric metric-mass">
 <dt>질량<img class="metric-icon" src="images/5-4.png" alt=""></dt>
 <dd class="metric-number"><span class="mass-value"><span class="mass-base">1<span class="mass-dot">.</span>3 × 10</span><span class="mix-superscript">²</span><span class="mix-superscript">²</span></span></dd>
-<dd class="unit"><span class="mass-unit">k<span>g</span></span></dd>
+<dd class="unit"><span class="mass-unit metric-unit">k<span>g</span></span></dd>
 </div>
 <div class="metric">
-<dt>부피</dt>
-<img class="metric-icon" src="images/5-3.png" alt="">
-<dd class="metric-number">7,020억</dd>
-<dd class="unit">km³</dd>
+<dt>부피<img class="metric-icon" src="images/5-3.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">7,020억</span></span></dd>
+<dd class="unit"><span class="metric-unit">km³</span></dd>
 </div>
 <div class="metric">
-<dt>태양과의 거리</dt>
-<img class="metric-icon" src="images/5-6.png" alt="">
-<dd class="metric-number">59억</dd>
-<dd class="unit">km</dd>
+<dt>태양과의 거리<img class="metric-icon" src="images/5-6.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">59억</span></span></dd>
+<dd class="unit"><span class="metric-unit">km</span></dd>
 </div>
 <div class="metric">
-<dt>지름</dt>
-<img class="metric-icon" src="images/5-2.png" alt="">
-<dd class="metric-number">2,37<span class="wide-gap-before">7</span></dd>
-<dd class="unit">km</dd>
+<dt>지름<img class="metric-icon" src="images/5-2.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">2,37<span class="wide-gap-before">7</span></span></span></dd>
+<dd class="unit"><span class="metric-unit">km</span></dd>
 </div>
 <div class="metric">
-<dt>발견 연도</dt>
-<img class="metric-icon" src="images/5-1.png" alt="">
-<dd class="metric-number">1930</dd>
-<dd class="unit">년</dd>
+<dt>발견 연도<img class="metric-icon" src="images/5-1.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">1930</span></span></dd>
+<dd class="unit"><span class="metric-unit">년</span></dd>
 </div>
 <div class="metric">
-<dt>공전 주기</dt>
-<img class="metric-icon" src="images/5-11.png" alt="">
-<dd class="metric-number">249</dd>
-<dd class="unit">년</dd>
+<dt>공전 주기<img class="metric-icon" src="images/5-11.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">249</span></span></dd>
+<dd class="unit"><span class="metric-unit">년</span></dd>
 </div>
 <div class="metric">
-<dt>표면 온도</dt>
-<img class="metric-icon" src="images/5-14.png" alt="">
-<dd class="metric-number">−232</dd>
-<dd class="unit">°C</dd>
+<dt>표면 온도<img class="metric-icon" src="images/5-14.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">−232</span></span></dd>
+<dd class="unit"><span class="metric-unit">°C</span></dd>
 </div>
 <div class="metric">
-<dt>자전축 기울기</dt>
-<img class="metric-icon" src="images/5-10.png" alt="">
-<dd class="metric-number">119.5</dd>
-<dd class="unit">°</dd>
+<dt>자전축 기울기<img class="metric-icon" src="images/5-10.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">119.5</span></span></dd>
+<dd class="unit"><span class="metric-unit">°</span></dd>
 </div>
 <div class="metric">
-<dt>표면 반사율</dt>
-<img class="metric-icon" src="images/5-16.png" alt="">
-<dd class="metric-number">49~66</dd>
-<dd class="unit">%</dd>
+<dt>표면 반사율<img class="metric-icon" src="images/5-16.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">49~66</span></span></dd>
+<dd class="unit"><span class="metric-unit">%</span></dd>
 </div>
 <div class="metric">
-<dt>궤도 경사</dt>
-<img class="metric-icon" src="images/5-13.png" alt="">
-<dd class="metric-number">17.2</dd>
-<dd class="unit">°</dd>
+<dt>궤도 경사<img class="metric-icon" src="images/5-13.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">17.2</span></span></dd>
+<dd class="unit"><span class="metric-unit">°</span></dd>
 </div>
 <div class="metric">
-<dt>자전 속도</dt>
-<img class="metric-icon" src="images/5-9.png" alt="">
-<dd class="metric-number">13</dd>
-<dd class="unit">km/h</dd>
+<dt>자전 속도<img class="metric-icon" src="images/5-9.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">13</span></span></dd>
+<dd class="unit"><span class="metric-unit">km/h</span></dd>
 </div>
 <div class="metric">
-<dt>자전 주기</dt>
-<img class="metric-icon" src="images/5-8.png" alt="">
-<dd class="metric-number">6.4</dd>
-<dd class="unit">일</dd>
+<dt>자전 주기<img class="metric-icon" src="images/5-8.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">6.4</span></span></dd>
+<dd class="unit"><span class="metric-unit">일</span></dd>
 </div>
 <div class="metric">
-<dt>위성 개수</dt>
-<img class="metric-icon" src="images/5-7.png" alt="">
-<dd class="metric-number">5</dd>
-<dd class="unit">개</dd>
+<dt>위성 개수<img class="metric-icon" src="images/5-7.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">5</span></span></dd>
+<dd class="unit"><span class="metric-unit">개</span></dd>
 </div>
 <div class="metric">
-<dt>공전 속도</dt>
-<img class="metric-icon" src="images/5-12.png" alt="">
-<dd class="metric-number">4.6<span class="wide-gap-before">4</span></dd>
-<dd class="unit">km/s</dd>
+<dt>공전 속도<img class="metric-icon" src="images/5-12.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">4.6<span class="wide-gap-before">4</span></span></span></dd>
+<dd class="unit"><span class="metric-unit">km/s</span></dd>
 </div>
 <div class="metric">
-<dt>밀도</dt>
-<img class="metric-icon" src="images/5-5.png" alt="">
-<dd class="metric-number">1.85</dd>
-<dd class="unit">g/cm³</dd>
+<dt>밀도<img class="metric-icon" src="images/5-5.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">1.85</span></span></dd>
+<dd class="unit"><span class="metric-unit">g/cm³</span></dd>
 </div>
 <div class="metric">
-<dt>표면 중력</dt>
-<img class="metric-icon" src="images/5-15.png" alt="">
-<dd class="metric-number">0.62</dd>
-<dd class="unit">m/s²</dd>
+<dt>표면 중력<img class="metric-icon" src="images/5-15.png" alt=""></dt>
+<dd class="metric-number"><span class="metric-static"><span class="metric-base">0.62</span></span></dd>
+<dd class="unit"><span class="metric-unit">m/s²</span></dd>
 </div>
 </dl>
 </section>
