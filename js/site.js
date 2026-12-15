@@ -132,7 +132,7 @@ document.addEventListener('click', event => {
     const selected = show && button === control;
     button.setAttribute('aria-pressed', String(selected));
     if (button.classList.contains('hotspot')) {
-      button.textContent = selected ? '−' : '+';
+      button.querySelector('.hotspot-symbol').textContent = selected ? '−' : '+';
       const label = button.getAttribute('aria-label');
       if (label) button.setAttribute('aria-label', label.replace(/설명 (보기|닫기)$/, selected ? '설명 닫기' : '설명 보기'));
     }

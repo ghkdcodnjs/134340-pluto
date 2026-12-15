@@ -978,3 +978,33 @@ thead th.selected .compare-planet img { opacity: 1; }
 html.pointer-navigation .detail-arrow:focus,
 html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 .detail-arrow { -webkit-tap-highlight-color: transparent; }
+
+/* 홈 문장과 CTA */
+#home.is-current p span:nth-child(4) { animation-delay: 5.45s; }
+#home.is-current .cta { animation-delay: 6.2s; }
+@media (min-width: 701px) {
+  #home .cta { position: relative; top: -5px; }
+}
+@media (min-width: 900px) {
+  #home .cta { top: -21px; }
+}
+@media (max-width: 700px) {
+  #home p { line-height: 2.4; }
+}
+
+/* 구조 설명 글씨와 확대·닫기 기호 */
+@media (min-width: 701px) {
+  #structure .structure-overview > p { font-size: 1.5rem; }
+}
+@media (max-width: 700px) {
+  #structure .structure-overview > p { font-size: 1rem; }
+}
+.hotspot-symbol {
+  display: block;
+  transform: translateY(2px);
+  pointer-events: none;
+}
+.spectrum-plus::before {
+  display: block;
+  transform: translateY(2px);
+}
