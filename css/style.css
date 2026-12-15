@@ -239,7 +239,7 @@ summary.event-head:focus-visible {
 .event-head svg {
   position: absolute;
   inset-inline-start: 0;
-  top: 50%;
+  top: calc(50% - clamp(4px, .6vw, 9px));
   transform: translateY(-50%);
   pointer-events: none;
   display: block;
