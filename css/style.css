@@ -1363,3 +1363,6 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 @media (max-width: 700px) {
   #structure .air-composition-label.nitrogen { scale: 1.1; transform-origin: center; }
 }
+
+#structure .air-composition-label.methane { left: 46%; top: 15%; }
+#structure .air-composition-label.carbon-monoxide { left: 48%; }
