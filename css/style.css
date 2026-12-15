@@ -141,7 +141,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 }
 .timeline-dot {
   position: absolute;
-  top: var(--timeline-offset, 0px);
+  top: var(--timeline-offset, clamp(15.84px, 2.16vw, 37.44px));
   left: 0;
   width: 9px;
   aspect-ratio: 1;
@@ -224,8 +224,8 @@ summary.event-head:focus-visible { outline: 0; filter: drop-shadow(0 0 10px #c1b
 .moon img { width: clamp(28px, 4.2vw, 72px); }
 .moon > span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: .4em; white-space: nowrap; text-align: center; }
 .moon:hover img { filter: drop-shadow(0 0 8px #c1b49ab0); }
-.orbit-charon { --ring: 2; --start: -17deg; --duration: 44s; }
-.orbit-styx { --ring: 3; --start: -145deg; --duration: 57s; }
+.orbit-charon { --ring: 3; --start: -145deg; --duration: 44s; }
+.orbit-styx { --ring: 2; --start: -17deg; --duration: 57s; }
 .orbit-nix { --ring: 4; --start: -34deg; --duration: 72s; }
 .orbit-kerberos { --ring: 5; --start: 41deg; --duration: 86s; }
 .orbit-hydra { --ring: 6; --start: 157deg; --duration: 102s; }
@@ -691,7 +691,7 @@ html:has(#history.is-current) { overflow-anchor: none; }
   #moons [data-route="moons/styx"] { row-gap: clamp(48px, 12vw, 224px); }
 }
 
-#history .event:first-of-type { padding-top: clamp(28px, 5.333vw, 93.333px); }
+#history .event:first-of-type { padding-top: clamp(56px, 10.666vw, 186.666px); }
 
 .timeline-title-typing { display: grid; }
 .timeline-title-reference, .timeline-title-output { grid-area: 1 / 1; }

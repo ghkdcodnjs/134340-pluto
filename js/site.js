@@ -84,15 +84,20 @@ comparison.tHead.addEventListener('click', event => {
 
 const timeline = document.querySelector('.timeline');
 const header = document.querySelector('header');
+const timelineHeading = timeline.querySelector(':scope > h2');
 let timelineFrame = 0;
+let timelineAnchorY = null;
 
 function updateTimeline() {
   timelineFrame = 0;
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
-  const markerY = header.getBoundingClientRect().bottom +
-    Math.min(240, Math.max(96, window.innerHeight * .26));
-  const offset = Math.min(bounds.height, Math.max(0, markerY - bounds.top));
+  const heading = timelineHeading.getBoundingClientRect();
+  const headingCenter = heading.top + heading.height / 2;
+  if (timelineAnchorY === null) timelineAnchorY = headingCenter + window.scrollY;
+  const offset = Math.min(bounds.height, Math.max(
+    headingCenter - bounds.top, timelineAnchorY - bounds.top
+  ));
   timeline.style.setProperty('--timeline-offset', offset + 'px');
 }
 
@@ -102,7 +107,18 @@ function scheduleTimeline() {
 
 window.addEventListener('scroll', scheduleTimeline, { passive: true });
 window.addEventListener('hashchange', () => {
-  if (location.hash === '#history') scheduleTimeline();
+  if (location.hash === '#history') {
+    timelineAnchorY = null;
+    scheduleTimeline();
+  }
+});
+window.addEventListener('resize', () => {
+  timelineAnchorY = null;
+  scheduleTimeline();
+});
+document.fonts?.ready.then(() => {
+  timelineAnchorY = null;
+  scheduleTimeline();
 });
 scheduleTimeline();
 
