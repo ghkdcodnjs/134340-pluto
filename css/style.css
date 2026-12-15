@@ -160,6 +160,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 }
 .timeline {
   position: relative;
+  margin-top: clamp(10px, 1.5vw, 24px);
   padding: clamp(12px, 2vw, 30px) 0;
   isolation: isolate;
 }
@@ -227,12 +228,12 @@ summary.event-head:focus-visible {
   aspect-ratio: 1;
   object-fit: contain;
 }
-.event h3, .event-preview {
+.event h3 {
   grid-area: 1 / 1;
   min-width: 0;
   align-self: stretch;
 }
-.event:nth-of-type(even) h3, .event:nth-of-type(odd) .event-preview {
+.event:nth-of-type(even) h3 {
   grid-column: 3;
 }
 .event-head svg {
@@ -248,13 +249,15 @@ summary.event-head:focus-visible {
 }
 .event h3 svg { font-size: 40px; }
 .event-arc-name { font-size: 32px; }
-.event-preview {
-  font-weight: 500;
+html.has-routing #history .event h3 {
   opacity: 0;
   transition: opacity .35s ease-out;
 }
-.event-preview svg { font-size: 19px; }
-.event.is-passed .event-preview, .event[open] .event-preview { opacity: 1; }
+html.has-routing #history .event.is-passed h3,
+html.has-routing #history .event[open] h3,
+html.has-routing #history .event-head:focus-visible h3 {
+  opacity: 1;
+}
 .columns {
   position: relative;
   z-index: 1;
@@ -279,7 +282,7 @@ summary.event-head:focus-visible {
   .event-arc-name { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .event-preview { transition: none; }
+  html.has-routing #history .event h3 { transition: none; }
 }
 
 /* 3 위성 */
