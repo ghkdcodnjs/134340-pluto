@@ -1327,3 +1327,11 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .cutaway a { transition: none; }
 }
+
+/* 비교표는 천체와 분류 사이의 가로선만 표시한다. */
+#compare table::before {
+  content: none;
+}
+#compare tbody::before {
+  top: 0;
+}
