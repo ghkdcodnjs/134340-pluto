@@ -1,131 +1,166 @@
 /* 모바일 수치 화면 */
 @media (max-width: 700px) {
+  html:has(#numbers.is-current) {
+    --header: 14vw;
+  }
   html:has(#numbers.is-current) header {
-    --header: clamp(54px, 11.4vw, 76px);
     height: var(--header);
-    padding-inline: 4.3vw;
+    padding-inline: 3.8vw 5vw;
   }
   html:has(#numbers.is-current) header .brand {
-    font-size: 7.2vw;
+    font-size: 6.4vw;
   }
   html:has(#numbers.is-current) header .toggle {
-    font-size: 5.8vw;
-    width: 9vw;
+    width: 7vw;
     padding: 0;
+    font-size: 5.8vw;
   }
+
+  html:has(#numbers.is-current) header .toggle[aria-expanded="false"] {
+    display: grid;
+    place-items: center;
+    font-size: 0;
+  }
+  html:has(#numbers.is-current) header .toggle[aria-expanded="false"]::before {
+    content: "";
+    width: 5vw;
+    height: 4.5vw;
+    background: linear-gradient(to bottom,
+      currentColor 0 12%, transparent 12% 44%,
+      currentColor 44% 56%, transparent 56% 88%,
+      currentColor 88% 100%);
+  }
+
   #numbers .metrics {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4vw 4.5vw;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     align-content: start;
-    align-items: stretch;
-    padding: 7vw 4.8vw 5.5vw;
+    align-items: start;
+    padding: 4.8vw 0 4vw;
     width: 100%;
   }
   #numbers .metric-row {
     display: contents;
   }
   #numbers .metrics .metric[data-metric] {
-    --number-size: 16.5vw;
-    --label-size: 4.5vw;
-    --card-height: 29.2vw;
-    display: grid;
-    grid-column: span 3;
-    grid-template-columns: minmax(0, max-content) max-content;
-    grid-template-rows: auto auto;
-    align-content: center;
-    align-items: baseline;
-    justify-content: start;
-    justify-self: stretch;
-    column-gap: .025em;
-    row-gap: .75vw;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    min-height: var(--card-height);
-    margin: 0;
-    padding: 2.8vw 3.1vw;
-    border-radius: 3.5vw;
-    font-size: var(--number-size);
-    line-height: 1;
-    background: rgb(193 180 154 / 10%);
-  }
-  #numbers .metrics .metric[data-metric="1"],
-  #numbers .metrics .metric[data-metric="2"] {
-    grid-column: span 6;
-    --number-size: 26vw;
-    --label-size: 6.1vw;
-    --card-height: 46vw;
-    padding: 3.6vw 4vw;
-    border-radius: 4vw;
-    row-gap: .7vw;
-  }
-  #numbers .metrics .metric[data-metric="2"] {
-    --number-size: 24vw;
-    --card-height: 41.2vw;
-    width: 92%;
+    --x: 4vw;
+    --w: 44vw;
+    --h: 30vw;
+    --fs: 15.2vw;
+    --label: 4.6vw;
+    --pad: 3vw;
+    --mt: 0vw;
+    position: relative;
+    grid-column: 1;
+    grid-row: var(--row);
     justify-self: start;
+    align-self: start;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: auto 1fr;
+    column-gap: .045em;
+    align-content: stretch;
+    align-items: end;
+    width: var(--w);
+    max-width: none;
+    height: var(--h);
+    min-height: 0;
+    margin: var(--mt) 0 0 var(--x);
+    padding: var(--pad);
+    border-radius: 3.5vw;
+    background: rgb(193 180 154 / 10%);
+    font-size: var(--fs);
+    line-height: 1;
   }
-  #numbers .metrics .metric[data-metric="9"],
+
+  #numbers .metrics .metric[data-metric="1"] {
+    --row: 1; --x: 5.1vw; --w: 91.3vw; --h: 47vw;
+    --unit: 5.4vw; --fs: 21.8vw; --label: 6vw; --pad: 3.6vw;
+    border-radius: 4vw;
+  }
+  #numbers .metrics .metric[data-metric="2"] {
+    --row: 2; --x: 4.6vw; --w: 83.6vw; --h: 42vw; --mt: 3.8vw;
+    --unit: 4.8vw; --fs: 19.6vw; --label: 6vw; --pad: 3.4vw;
+    border-radius: 4vw;
+  }
+  #numbers .metrics .metric[data-metric="3"] {
+    --row: 3; --x: 4vw; --mt: 4.35vw; --fs: 13.2vw;
+  }
+  #numbers .metrics .metric[data-metric="4"] {
+    --row: 3; --x: 52.6vw; --w: 43.8vw; --mt: 4.35vw; --fs: 13.2vw;
+  }
+  #numbers .metrics .metric[data-metric="5"] {
+    --row: 4; --x: 4.2vw; --h: 33.8vw; --mt: 4.5vw;
+    --fs: 15.2vw;
+  }
+  #numbers .metrics .metric[data-metric="6"] {
+    --row: 4; --x: 52.6vw; --w: 35vw; --h: 32vw; --mt: 5.3vw;
+    --fs: 14.2vw;
+  }
+  #numbers .metrics .metric[data-metric="7"] {
+    --row: 5; --x: 3.6vw; --h: 34.3vw; --mt: 4.8vw;
+    --fs: 15.2vw;
+  }
+  #numbers .metrics .metric[data-metric="8"] {
+    --row: 5; --x: 53vw; --w: 42.5vw; --h: 33.5vw; --mt: 5.5vw;
+    --fs: 14.5vw;
+  }
+  #numbers .metrics .metric[data-metric="9"] {
+    --row: 6; --x: 3.3vw; --w: 44.7vw; --h: 26.4vw; --mt: 5vw;
+    --fs: 11.5vw; --label: 4.2vw; --pad: 2.8vw;
+  }
   #numbers .metrics .metric[data-metric="10"] {
-    --number-size: 13.8vw;
-    --label-size: 4vw;
-    --card-height: 26vw;
-    padding: 2.7vw 2.7vw;
+    --row: 6; --x: 54.3vw; --w: 35vw; --h: 26.2vw; --mt: 5vw;
+    --fs: 11.5vw; --label: 4.2vw; --pad: 2.8vw;
   }
-  #numbers .metrics .metric:is([data-metric="11"], [data-metric="12"], [data-metric="13"], [data-metric="14"], [data-metric="15"], [data-metric="16"]) {
-    grid-column: span 2;
-    --number-size: 11.8vw;
-    --label-size: 3.35vw;
-    --card-height: 24vw;
-    padding: 2.5vw 2.1vw;
+  #numbers .metrics .metric:is([data-metric="11"], [data-metric="12"], [data-metric="13"]) {
+    --row: 7; --mt: 5.1vw; --h: 25vw; --fs: 11.2vw;
+    --unit: 3.2vw; --label: 4vw; --pad: 2.6vw;
     border-radius: 3vw;
   }
-  #numbers .metrics .metric:is([data-metric="6"], [data-metric="10"]) {
-    width: 80%;
+  #numbers .metrics .metric[data-metric="13"] { --fs: 9.3vw; }
+  #numbers .metrics .metric[data-metric="11"] { --x: 2.2vw; --w: 26.7vw; }
+  #numbers .metrics .metric[data-metric="12"] { --x: 32.5vw; --w: 24.2vw; }
+  #numbers .metrics .metric[data-metric="13"] { --x: 60.9vw; --w: 25.8vw; }
+  #numbers .metrics .metric:is([data-metric="14"], [data-metric="15"], [data-metric="16"]) {
+    --row: 8; --mt: 2.8vw; --h: 21vw; --fs: 8.6vw;
+    --unit: 2.8vw; --label: 3.7vw; --pad: 2.6vw;
+    border-radius: 3vw;
   }
-  /* 기준 화면의 마지막 두 줄은 각각 세 항목이다. */
-  #numbers .metric[data-metric="11"] { order: 11; }
-  #numbers .metric[data-metric="12"] { order: 12; }
-  #numbers .metric[data-metric="13"] { order: 13; }
-  #numbers .metric[data-metric="14"] { order: 14; }
-  #numbers .metric[data-metric="15"] { order: 15; }
-  #numbers .metric[data-metric="16"] { order: 16; }
-  #numbers .metric[data-metric="1"] { order: 1; }
-  #numbers .metric[data-metric="2"] { order: 2; }
-  #numbers .metric[data-metric="3"] { order: 3; }
-  #numbers .metric[data-metric="4"] { order: 4; }
-  #numbers .metric[data-metric="5"] { order: 5; }
-  #numbers .metric[data-metric="6"] { order: 6; }
-  #numbers .metric[data-metric="7"] { order: 7; }
-  #numbers .metric[data-metric="8"] { order: 8; }
-  #numbers .metric[data-metric="9"] { order: 9; }
-  #numbers .metric[data-metric="10"] { order: 10; }
+  #numbers .metrics .metric[data-metric="14"] { --x: 1.6vw; --w: 30vw; }
+  #numbers .metrics .metric[data-metric="15"] { --x: 34.2vw; --w: 28.6vw; }
+  #numbers .metrics .metric[data-metric="16"] { --x: 65.2vw; --w: 28.8vw; }
+
   #numbers .metrics .metric[data-metric] dt {
-    grid-area: 1 / 1 / 2 / 3;
+    position: absolute;
+    top: var(--pad);
+    left: var(--pad);
+    grid-area: auto;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    justify-items: initial;
+    justify-self: start;
+    align-self: start;
     gap: .4em;
     margin: 0;
-    font-size: var(--label-size);
-    line-height: 1.2;
+    font-size: var(--label);
+    line-height: 1.15;
     white-space: nowrap;
   }
   #numbers .metrics .metric[data-metric] dt .metric-icon {
     display: block;
     width: auto;
-    height: 1.65em;
-    max-width: 2.2em;
+    height: 1.55em;
+    max-width: 2.3em;
     object-fit: contain;
     transform: none;
-    align-self: center;
   }
   #numbers .metrics .metric[data-metric] .metric-number {
     grid-area: 2 / 1;
     display: grid;
-    align-self: baseline;
+    align-self: end;
+    align-items: end;
     font-size: 1em;
     line-height: .95;
     letter-spacing: -.045em;
@@ -133,7 +168,9 @@
     white-space: nowrap;
   }
   #numbers .metrics .metric[data-metric] .metric-number > * {
+    grid-area: 1 / 1;
     font-size: 1em;
+    align-self: end;
   }
   #numbers .metrics .metric[data-metric] :is(.metric-base, .mass-base) {
     font-size: 1em;
@@ -142,20 +179,31 @@
   #numbers .metrics .metric[data-metric] .unit {
     grid-area: 2 / 2;
     display: block;
-    align-self: baseline;
-    margin: 0;
-    font-size: .24em;
+    align-self: end;
+    margin: 0 0 1vw;
+    font-size: var(--unit, 4.1vw);
     line-height: 1;
+    white-space: nowrap;
   }
   #numbers .metrics .metric[data-metric] .metric-unit {
     display: inline-block;
     font-size: 1em;
   }
   #numbers .metrics .metric[data-metric] .mix-superscript {
-    font-size: .7em;
-    vertical-align: top;
+    font-size: 1em;
+    vertical-align: baseline;
     transform: none;
   }
+  #numbers .metrics .metric:is([data-metric="1"], [data-metric="2"]) {
+    padding-bottom: calc(var(--pad) + 1.5vw);
+  }
+  #numbers .metrics .metric:is([data-metric="1"], [data-metric="2"]) .unit {
+    margin-bottom: 3.5vw;
+  }
+  #numbers .metrics .metric[data-metric="1"] .unit {
+    margin-bottom: 5vw;
+  }
+  #numbers .metrics .metric[data-metric="1"] dt { gap: .8em; }
   #numbers .metrics .metric[data-metric="1"] .mass-dot {
     transform: none;
   }
