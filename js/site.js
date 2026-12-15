@@ -174,8 +174,8 @@ document.addEventListener('click', event => {
     setMenu(false);
   }
 });
-document.querySelector('header').addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
+document.addEventListener('click', event => {
+  const link = event.target.closest('header a[href^="#"], #home .cta[href="#history"]');
   if (!link) return;
   event.preventDefault();
   setMenu(false);
