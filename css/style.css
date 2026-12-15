@@ -1274,3 +1274,60 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 .detail-screen[data-route="structure/atmosphere-1"] .atmosphere-figure figcaption {
   margin-top: 1.6rem;
 }
+
+#structure .air-composition-label.methane { left: 52%; top: 0; }
+#structure .air-composition-label.carbon-monoxide { left: 54%; top: 48%; }
+#structure .air-composition-label.nitrogen { left: 12%; bottom: 22%; }
+#structure .air-composition-label.nitrogen .label-value { font-size: 1.18em; }
+#home .cta { top: 5px; }
+@media (max-width: 700px) {
+  #home .cta { top: -46px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #home .cta:hover .cta-arrow { animation-duration: 1s; }
+}
+.cutaway a { transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+@media (hover: hover) {
+  .cutaway a:hover { transform: scale(1.1); }
+}
+.cutaway a:focus-visible { transform: scale(1.1); }
+
+/* 비교표 구획선을 페이지 진입 시 그린다. */
+#compare table { position: relative; }
+#compare thead td, #compare tbody th { border-right: 0; }
+#compare tbody { position: relative; border-top: 0; }
+#compare table::before, #compare tbody::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: rgb(193 180 154 / 30%);
+}
+#compare table::before {
+  top: 0;
+  bottom: 0;
+  left: 13%;
+  width: 1px;
+  transform-origin: top;
+}
+#compare tbody::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #compare.is-current table::before { animation: compare-line-vertical .65s ease-out both; }
+  #compare.is-current tbody::before { animation: compare-line-horizontal .65s ease-out both; }
+}
+@keyframes compare-line-vertical {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes compare-line-horizontal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cutaway a { transition: none; }
+}
