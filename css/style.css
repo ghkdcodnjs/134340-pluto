@@ -51,12 +51,21 @@ header {
   align-items: center;
   justify-content: space-between;
   padding-inline: var(--gutter);
-  background: rgb(28 8 11 / 74%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: transparent;
   font-size: clamp(16px, 1.45vw, 27px);
   font-weight: 500;
   letter-spacing: -.025em;
+}
+/* 헤더의 배경만 흐리게 처리해 글자와 버튼은 선명하게 유지한다. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(28 8 11 / 74%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 .brand { font-size: min(1.5em, calc(var(--header) * .65)); font-weight: 700; line-height: 1; }
 nav { display: flex; align-items: center; gap: clamp(16px, 2vw, 40px); }
@@ -667,11 +676,6 @@ html:has(#history.is-current) { overflow-anchor: none; }
 
 /* 모바일 메뉴에 헤더와 같은 반투명 배경과 블러를 적용한다. */
 @media (max-width: 700px) {
-  header:has(.toggle[aria-expanded="true"]) {
-    background: rgb(28 8 11 / 74%);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
   .toggle[aria-expanded="true"] + #navigation {
     background: rgb(28 8 11 / 74%);
     -webkit-backdrop-filter: blur(14px);
