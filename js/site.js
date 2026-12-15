@@ -144,57 +144,51 @@ document.addEventListener('click', event => {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function prepareMetric(value) {
-  const finalText = value.textContent.trim();
-  const reference = document.createElement('span');
-  reference.className = 'metric-reference';
-  reference.textContent = finalText;
-  const visual = document.createElement('span');
-  visual.className = 'metric-mix';
-  visual.setAttribute('aria-hidden', 'true');
-  value.classList.add('metric-value');
-  value.setAttribute('aria-label', finalText);
-  value.replaceChildren(reference, visual);
-  return { finalText, visual };
-}
-
-function animateMetric(value, { finalText, visual }) {
-  const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  const spacedBefore = new Map([
-    ['1.3 × 10²²', [9]],
-    ['2,377', [4]],
-    ['4.64', [3]],
-  ]);
-  const characters = Array.from(finalText, (character, index) => {
-    const pool = /[0-9]/.test(character) ? '0123456789' : superscripts.includes(character) ? superscripts : '';
-    const glyph = document.createElement('span');
-    if (pool === '0123456789') glyph.className = 'mix-digit';
-    else if (superscripts.includes(character)) glyph.className = 'mix-superscript';
-    if (spacedBefore.get(finalText)?.includes(index)) glyph.classList.add('wide-gap-before');
-    return { character, pool, glyph };
-  });
-  visual.replaceChildren(...characters.map(item => item.glyph));
-
-  const step = 500;
+// 숫자의 원래 위치와 폭을 유지하면서 글자만 바꾼다.
+function animateMetric(value) {
+  value.setAttribute('aria-label', value.textContent.trim());
+  const walker = document.createTreeWalker(value, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const slots = [];
+  for (const node of nodes) {
+    if (!/[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(node.data)) continue;
+    const fragment = document.createDocumentFragment();
+    for (const character of node.data) {
+      if (!/[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(character)) {
+        fragment.append(document.createTextNode(character));
+        continue;
+      }
+      const slot = document.createElement('span');
+      slot.className = 'metric-digit-slot';
+      slot.setAttribute('aria-hidden', 'true');
+      const reference = document.createElement('span');
+      reference.className = 'metric-digit-reference';
+      reference.textContent = character;
+      const output = document.createElement('span');
+      output.className = 'metric-digit-output';
+      slot.append(reference, output);
+      fragment.append(slot);
+      slots.push({ slot, output, character });
+    }
+    node.replaceWith(fragment);
+  }
   const start = performance.now();
   let lastTick = -1;
-
   function draw(now) {
-    const tick = Math.floor((now - start) / 65);
-    const active = Math.floor((now - start) / step) - 1;
-    if (reducedMotion.matches || active >= characters.length) {
-      for (const { character, glyph } of characters) glyph.textContent = character;
-      visual.className = 'metric-final';
-      value.classList.remove('metric-value');
-      value.replaceChildren(visual);
+    const elapsed = now - start;
+    const active = Math.floor(elapsed / 500) - 1;
+    if (reducedMotion.matches || active >= slots.length) {
+      for (const { slot, character } of slots) slot.replaceWith(document.createTextNode(character));
       return;
     }
+    const tick = Math.floor(elapsed / 65);
     if (tick !== lastTick) {
-      for (const [index, { glyph, character, pool }] of characters.entries()) {
-        glyph.textContent = index < active ? character
-          : index === active ? (pool ? pool[Math.floor(Math.random() * pool.length)] : character)
-          : '';
-      }
+      slots.forEach(({ output, character }, index) => {
+        const pool = /[0-9]/.test(character) ? '0123456789' : '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        output.textContent = index < active ? character
+          : index === active ? pool[Math.floor(Math.random() * pool.length)] : '';
+      });
       lastTick = tick;
     }
     requestAnimationFrame(draw);
@@ -208,7 +202,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting || entry.intersectionRatio < .25) continue;
       metricObserver.unobserve(entry.target);
-      animateMetric(entry.target, prepareMetric(entry.target));
+      animateMetric(entry.target);
     }
   }, { threshold: [.25], rootMargin: '-' + Math.ceil(header.offsetHeight) + 'px 0px -12% 0px' });
   for (const value of metricValues) metricObserver.observe(value);
@@ -219,7 +213,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
       const rect = value.getBoundingClientRect();
       if (rect.top < header.offsetHeight || rect.bottom > window.innerHeight * .88) continue;
       value.dataset.animated = 'true';
-      animateMetric(value, prepareMetric(value));
+      animateMetric(value);
     }
   };
   window.addEventListener('scroll', animateVisibleMetrics, { passive: true });

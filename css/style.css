@@ -1016,3 +1016,79 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 #compare thead .compare-planet img { opacity: 0; }
 #compare thead th.selected .compare-planet { background: transparent; }
 #compare thead th.selected .compare-planet img { opacity: 1; }
+
+
+/* 구조 버튼의 글자만 1px 아래로 맞춘다. */
+.cutaway a {
+  padding-top: calc(.45em + 1px);
+  padding-bottom: calc(.45em - 1px);
+}
+
+/* 홈 이동 버튼 */
+#home .cta { top: 15px; }
+@media (min-width: 701px) {
+  #home .cta { top: -20px; }
+}
+@media (min-width: 900px) {
+  #home .cta { top: -36px; }
+}
+
+/* 수치가 변하는 동안 원래 글자의 크기와 기준선을 유지한다. */
+#numbers .metric-number { font-variant-numeric: tabular-nums; }
+#numbers .metric-digit-slot {
+  display: inline-block;
+  position: relative;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+#numbers .metric-digit-reference { visibility: hidden; }
+#numbers .metric-digit-output {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+/* 대기 그래프의 원 아래에 제목을 맞춘다. */
+.detail-screen[data-route="structure/atmosphere-1"] .atmosphere-figure figcaption {
+  width: 70%;
+  margin: .8rem 0 0;
+  text-align: center;
+}
+
+/* 비교 천체의 선택 표시 */
+#compare thead .compare-planet {
+  cursor: pointer;
+  transition: background-color .4s ease, transform .2s ease;
+}
+#compare thead .compare-planet::after {
+  content: "?";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: clamp(20px, 3.5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 1;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+#compare thead .compare-planet img { transition: opacity .45s ease; }
+#compare thead th.selected .compare-planet::after { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  #compare thead th:not(.selected) .compare-planet:hover,
+  #compare thead th:not(.selected) button:hover + .compare-planet {
+    transform: scale(1.06);
+  }
+}
+#compare thead th:not(.selected) button:focus-visible + .compare-planet {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  #compare thead .compare-planet,
+  #compare thead .compare-planet::after,
+  #compare thead .compare-planet img { transition: none; }
+}
