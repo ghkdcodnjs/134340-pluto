@@ -64,6 +64,108 @@ function showRoute(moveFocus = false) {
   }
 }
 
+const plutoTabImages = {
+  home: '#home .hero',
+  history: '#history .history-pluto',
+  moons: '#moons .system .center',
+  structure: '#structure .cutaway img',
+};
+const siteHeader = document.querySelector('header');
+let plutoTransition;
+
+function cancelPlutoTransition() {
+  plutoTransition?.abort();
+}
+
+function tabFadeElements(section, image) {
+  const elements = [siteHeader];
+  for (let node = image; node !== section; node = node.parentElement) {
+    elements.push(...[...node.parentElement.children].filter(sibling => sibling !== node));
+  }
+  return elements;
+}
+
+function switchPlutoTab(destination) {
+  const current = sections.find(section => section.classList.contains('is-current'));
+  const route = destination.hash.slice(1);
+  const sourceRoute = location.hash.slice(1) || 'home';
+  const source = document.querySelector(plutoTabImages[current?.id] || ':not(*)');
+  const target = document.querySelector(plutoTabImages[route] || ':not(*)');
+  if (!source || !target || source === target || sourceRoute.includes('/') ||
+      !source.complete || !source.naturalWidth || !source.animate ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+
+  const start = source.getBoundingClientRect();
+  if (!start.width || start.bottom <= 0 || start.top >= innerHeight) return false;
+
+  const animations = [];
+  const proxy = new Image();
+  proxy.src = source.currentSrc || source.src;
+  proxy.alt = '';
+  proxy.setAttribute('aria-hidden', 'true');
+  Object.assign(proxy.style, {
+    position: 'fixed', inset: '0 auto auto 0', margin: '0', maxWidth: 'none',
+    pointerEvents: 'none', zIndex: '999', transformOrigin: 'top left',
+    width: start.width + 'px', height: start.height + 'px',
+    objectFit: getComputedStyle(source).objectFit,
+    transform: `translate(${start.left}px, ${start.top}px)`,
+  });
+
+  const controller = new AbortController();
+  const cleanup = () => {
+    for (const animation of animations) animation.cancel();
+    proxy.remove();
+    if (plutoTransition === controller) plutoTransition = undefined;
+  };
+  controller.signal.addEventListener('abort', cleanup, { once: true });
+  plutoTransition = controller;
+
+  const animate = (element, frames, duration, easing = 'ease-in-out') => {
+    const animation = element.animate(frames, { duration, easing, fill: 'both' });
+    animations.push(animation);
+    return animation;
+  };
+  const hold = (element, styles) => animate(element, [styles, styles], 1);
+  const navigate = () => {
+    const oldURL = location.href;
+    history.pushState(null, '', destination);
+    window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
+  };
+
+  async function run() {
+    const outgoing = tabFadeElements(current, source);
+    document.body.append(proxy);
+    hold(source, { visibility: 'hidden' });
+    await Promise.all(outgoing.map(element => animate(element, [{ opacity: getComputedStyle(element).opacity }, { opacity: 0 }], 200).finished));
+
+    for (const animation of animations) animation.cancel();
+    navigate();
+    const end = target.getBoundingClientRect();
+    if (!end.width || !end.height) return;
+
+    const incoming = tabFadeElements(target.closest('section'), target);
+    const hidden = incoming.map(element => hold(element, { opacity: 0 }));
+    const hiddenTarget = hold(target, { visibility: 'hidden' });
+    await animate(proxy, [
+      { transform: proxy.style.transform },
+      { transform: `translate(${end.left}px, ${end.top}px) scale(${end.width / start.width}, ${end.height / start.height})` },
+    ], 650, 'cubic-bezier(.22,.75,.24,1)').finished;
+
+    proxy.remove();
+    hiddenTarget.cancel();
+    for (const animation of hidden) animation.cancel();
+    await Promise.all(incoming.map(element =>
+      animate(element, [{ opacity: 0 }, { opacity: getComputedStyle(element).opacity }], 280).finished));
+  }
+
+  run().catch(() => {
+    if (!controller.signal.aborted && location.hash !== destination.hash) navigate();
+  }).finally(cleanup);
+  return true;
+}
+
+window.addEventListener('popstate', cancelPlutoTransition);
+
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', event => {
   if (!window.matchMedia('(max-width: 700px)').matches ||
@@ -78,6 +180,13 @@ document.querySelector('header').addEventListener('click', event => {
   event.preventDefault();
   setMenu(false);
   const destination = new URL(link.href);
+  const wasTransitioning = Boolean(plutoTransition);
+  cancelPlutoTransition();
+  if (!wasTransitioning && switchPlutoTab(destination)) return;
+  if (wasTransitioning) {
+    location.hash = destination.hash;
+    return;
+  }
   destination.searchParams.set('_reload', String(Date.now()));
   window.location.assign(destination.href);
 });
