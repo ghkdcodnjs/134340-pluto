@@ -77,11 +77,10 @@ function updateTimeline() {
   timelineFrame = 0;
   const bounds = timeline.getBoundingClientRect();
   if (!bounds.height) return;
-  const top = header.getBoundingClientRect().bottom;
-  const markerY = top + Math.min(240, Math.max(96, window.innerHeight * .26));
-  const travel = Math.max(1, bounds.height);
-  const progress = Math.min(1, Math.max(0, (markerY - bounds.top) / travel));
-  timeline.style.setProperty('--timeline-progress', progress * 100 + '%');
+  const markerY = header.getBoundingClientRect().bottom +
+    Math.min(240, Math.max(96, window.innerHeight * .26));
+  const offset = Math.min(bounds.height, Math.max(0, markerY - bounds.top));
+  timeline.style.setProperty('--timeline-offset', offset + 'px');
 }
 
 function scheduleTimeline() {
@@ -89,9 +88,10 @@ function scheduleTimeline() {
 }
 
 window.addEventListener('scroll', scheduleTimeline, { passive: true });
-window.addEventListener('resize', scheduleTimeline);
-window.addEventListener('hashchange', scheduleTimeline);
-new ResizeObserver(scheduleTimeline).observe(timeline);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#history') scheduleTimeline();
+});
+scheduleTimeline();
 
 document.addEventListener('click', event => {
   const control = event.target.closest('.hotspot[data-topic], .spectrum-trigger[data-topic]');
@@ -216,3 +216,41 @@ for (const row of metricRows) {
     window.addEventListener('resize', matchCardWidth);
   }
 }
+
+// 모바일 상세 화살표를 각 이미지의 세로 중앙에 맞춘다.
+const mobileDetails = window.matchMedia('(max-width: 700px)');
+let arrowFrame = 0;
+let observedVisual = null;
+const detailPositionObserver = new ResizeObserver(scheduleDetailArrows);
+
+function positionDetailArrows() {
+  arrowFrame = 0;
+  const screen = detailScreens.find(item => !item.hidden && /^(moons|structure)\//.test(item.dataset.route));
+  const visual = screen?.querySelector('.hotspot-image, .air-composition-stage, .detail-visual > img');
+  if (observedVisual !== visual) {
+    detailPositionObserver.disconnect();
+    observedVisual = visual || null;
+    if (visual) {
+      detailPositionObserver.observe(visual);
+      detailPositionObserver.observe(screen);
+    }
+  }
+  if (!mobileDetails.matches || !visual) return;
+  const imageBounds = visual.getBoundingClientRect();
+  const screenBounds = screen.getBoundingClientRect();
+  if (imageBounds.height) {
+    screen.style.setProperty('--detail-image-center', (imageBounds.top - screenBounds.top + imageBounds.height / 2) + 'px');
+  }
+}
+
+function scheduleDetailArrows() {
+  if (!arrowFrame) arrowFrame = requestAnimationFrame(positionDetailArrows);
+}
+
+window.addEventListener('hashchange', scheduleDetailArrows);
+window.addEventListener('resize', scheduleDetailArrows);
+mobileDetails.addEventListener('change', scheduleDetailArrows);
+document.addEventListener('load', event => {
+  if (event.target instanceof HTMLImageElement) scheduleDetailArrows();
+}, true);
+scheduleDetailArrows();

@@ -132,7 +132,7 @@ nav a[aria-current="page"] { font-weight: 700; }
 }
 .timeline-dot {
   position: absolute;
-  top: var(--timeline-progress, 0%);
+  top: var(--timeline-offset, 0px);
   left: 0;
   width: 9px;
   aspect-ratio: 1;
@@ -142,7 +142,7 @@ nav a[aria-current="page"] { font-weight: 700; }
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .timeline-dot { transition: top 180ms ease-out; }
+
   .structure-overview > p { animation: none; }
 }
 .timeline h2 { font-size: clamp(22px, 3vw, 52px); line-height: 1.44; }
@@ -520,7 +520,7 @@ tbody th { padding: 1.04em .3em; }
   width: clamp(36px, 3.2vw, 48px);
   aspect-ratio: 1;
   padding: 0;
-  border: 0;
+  border: 2px solid #493025;
   border-radius: 50%;
   background: var(--ink);
   color: var(--space);
@@ -624,4 +624,25 @@ tbody th { padding: 1.04em .3em; }
   #structure .structure-overview > p { font-size: .6667rem; min-height: 0; }
   #structure .hotspot-image { width: min(80%, 40svh); }
   #structure .hotspot-image > img { width: 100%; height: auto; max-height: none; }
+}
+
+/* 펼침에 따른 스크롤 위치 보정이 타임라인 점을 움직이지 않도록 한다. */
+html:has(#history.is-current) { overflow-anchor: none; }
+@media (min-width: 701px) {
+  #compare thead button { border-radius: 999px; }
+}
+@media (max-width: 700px) {
+  #moons .detail-prev, #moons .detail-next,
+  #structure .detail-prev, #structure .detail-next {
+    top: var(--detail-image-center, 45%);
+    transform: translateY(-50%);
+    z-index: 4;
+    touch-action: manipulation;
+  }
+  #moons .detail-prev::after, #moons .detail-next::after,
+  #structure .detail-prev::after, #structure .detail-next::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
 }
