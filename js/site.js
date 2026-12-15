@@ -65,6 +65,13 @@ function showRoute(moveFocus = false) {
 }
 
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!window.matchMedia('(max-width: 700px)').matches ||
+      menuButton.getAttribute('aria-expanded') !== 'true') return;
+  if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+    setMenu(false);
+  }
+});
 document.querySelector('header').addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
