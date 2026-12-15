@@ -1339,3 +1339,13 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 #structure .air-composition-label.methane { top: 3%; }
 
 #compare tbody::before { content: none; }
+
+/* 대기 그래프의 원과 제목을 같은 중심에 배치한다. */
+.detail-screen[data-route="structure/atmosphere-1"] .air-composition-stage {
+  transform: translateX(15%);
+}
+.detail-screen[data-route="structure/atmosphere-1"] .atmosphere-figure figcaption {
+  width: 100%;
+  text-align: center;
+}
+#structure .air-composition-label.methane { top: 6%; }
