@@ -181,6 +181,23 @@ nav a[aria-current="page"] { font-weight: 700; }
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+.timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 7px 2px #fff0c7, 0 0 18px 5px #e4c993a0;
+  opacity: .5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-dot::after { animation: timeline-neon-pulse 2.8s ease-in-out infinite; }
+}
+@keyframes timeline-neon-pulse {
+  0%, 100% { opacity: .26; }
+  28% { opacity: .85; }
+  42% { opacity: .45; }
+  62% { opacity: 1; }
+}
 .event + .event { margin-top: clamp(12px, 2.2vw, 36px); }
 .event-head {
   display: grid;
@@ -207,34 +224,29 @@ summary.event-head:focus-visible {
 }
 .event h3, .event-preview {
   grid-area: 1 / 1;
-  text-align: right;
-  transform: rotate(12deg);
-  transform-origin: right center;
+  min-width: 0;
 }
 .event:nth-of-type(even) h3, .event:nth-of-type(odd) .event-preview {
   grid-column: 3;
-  text-align: left;
-  transform: rotate(-12deg);
-  transform-origin: left center;
 }
-.event h3 {
-  font-size: clamp(12px, 2.9vw, 43px);
-  line-height: 1.22;
-}
-.event small {
+.event-head svg {
   display: block;
-  font-size: .86em;
-  line-height: 1.3;
+  width: 100%;
+  overflow: visible;
+  fill: currentColor;
 }
+.event h3 svg { font-size: 42px; }
+.event-arc-name { font-size: 35px; }
 .event-preview {
-  font-size: clamp(11px, 1.15vw, 18px);
   font-weight: 500;
-  line-height: 1.55;
   opacity: 0;
   transition: opacity .35s ease-out;
 }
+.event-preview svg { font-size: 21px; }
 .event.is-passed .event-preview, .event[open] .event-preview { opacity: 1; }
 .columns {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gutter);
@@ -251,9 +263,16 @@ summary.event-head:focus-visible {
 @keyframes summary-open { from { opacity: 0; } to { opacity: 1; } }
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) {
-  .event h3, .event-preview { transform: rotate(7deg); }
-  .event:nth-of-type(even) h3, .event:nth-of-type(odd) .event-preview { transform: rotate(-7deg); }
   .event-head { min-height: clamp(90px, 22vw, 116px); }
+  .event h3 svg { font-size: 45px; }
+  .event-arc-name { font-size: 38px; }
+  .event:nth-of-type(n) .event-preview {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    width: 72%;
+    margin-top: -9%;
+  }
+  .event:nth-of-type(odd) .event-preview { justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
   .event-preview { transition: none; }
