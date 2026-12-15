@@ -378,6 +378,8 @@ html.has-routing #history .event-head:focus-visible h3 {
 }
 .cutaway img { width: 100%; }
 #structure.is-current .cutaway img { animation: structure-appear .5s ease-out .5s both; }
+#structure.has-pluto-arrival .cutaway img { animation: none; }
+.pluto-in-flight { visibility: hidden; }
 #structure.is-current .cutaway > a { opacity: 0; transform: translateY(14px); animation: reveal-up .3s ease-out both; }
 #structure.is-current .cutaway > a { animation-delay: 1.05s; }
 #structure.is-current .structure-overview > p { opacity: 1; transform: none; animation: none; }

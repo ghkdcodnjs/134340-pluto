@@ -14,6 +14,48 @@ const navigation = document.querySelector('#navigation');
 const menuButton = document.querySelector('.toggle');
 const sections = [...document.querySelectorAll('main > section')];
 const detailScreens = [...document.querySelectorAll('[data-route]')];
+const plutoScenes = ['home', 'history', 'moons', 'structure'];
+const plutoImages = ['.hero', '.history-pluto', '.system > .center', '.cutaway > img'];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let finishPlutoTransition;
+
+function movePluto(image, from, section) {
+  section.classList.add('has-pluto-arrival');
+  const to = image.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+
+  const flyingImage = new Image();
+  flyingImage.src = image.currentSrc || image.src;
+  flyingImage.alt = '';
+  flyingImage.setAttribute('aria-hidden', 'true');
+  Object.assign(flyingImage.style, {
+    position: 'fixed', pointerEvents: 'none', zIndex: '4', maxWidth: 'none',
+    left: `${from.left}px`, top: `${from.top}px`,
+    width: `${from.width}px`, height: `${from.height}px`, transformOrigin: 'top left',
+  });
+  document.body.append(flyingImage);
+  image.classList.add('pluto-in-flight');
+  const flight = flyingImage.animate([
+    { transform: 'none' },
+    { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})` },
+  ], { duration: 760, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+  const title = section.querySelector('.history-intro h2');
+  const reveal = title?.animate([
+    { opacity: 0, transform: 'translateY(-8px)' },
+    { opacity: 1, transform: 'translateY(0)' },
+  ], { duration: 380, delay: 530, easing: 'ease-out', fill: 'backwards' });
+  function finish() {
+    flyingImage.remove();
+    image.classList.remove('pluto-in-flight');
+    flight.cancel();
+    finishPlutoTransition = undefined;
+  }
+  finishPlutoTransition = () => {
+    reveal?.cancel();
+    finish();
+  };
+  flight.onfinish = finish;
+}
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
@@ -42,9 +84,18 @@ function showRoute(moveFocus = false) {
   const [sectionId] = route.split('/');
   const section = sections.find(item => item.id === sectionId) || sections[0];
   const detail = detailScreens.find(item => item.dataset.route === route);
+  finishPlutoTransition?.();
+  const previous = sections.find(item => item.classList.contains('is-current'));
+  const scene = plutoScenes.indexOf(section.id);
+  const followsPrevious = scene > 0 && previous?.id === plutoScenes[scene - 1];
+  const source = moveFocus && !detail && followsPrevious && !reducedMotion.matches
+    ? previous.querySelector(plutoImages[scene - 1])
+    : null;
+  const from = source?.getBoundingClientRect();
   if (section.id === 'home' && !section.classList.contains('is-current')) prepareHomeSignals();
 
   for (const item of sections) item.classList.toggle('is-current', item === section);
+  if (previous && previous !== section) previous.classList.remove('has-pluto-arrival');
   for (const item of detailScreens) item.hidden = item !== detail;
   for (const link of navigation.querySelectorAll('a')) {
     if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'page');
@@ -61,6 +112,9 @@ function showRoute(moveFocus = false) {
     target.focus({ preventScroll: true });
     resetPageScroll();
     requestAnimationFrame(resetPageScroll);
+    if (from?.width && from.bottom > 0 && from.top < window.innerHeight) {
+      movePluto(section.querySelector(plutoImages[scene]), from, section);
+    }
   }
 }
 
@@ -74,12 +128,12 @@ document.addEventListener('click', event => {
 });
 document.querySelector('header').addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
-  event.preventDefault();
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   setMenu(false);
-  const destination = new URL(link.href);
-  destination.searchParams.set('_reload', String(Date.now()));
-  window.location.assign(destination.href);
+  if (link.hash === location.hash) {
+    event.preventDefault();
+    showRoute(true);
+  }
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
