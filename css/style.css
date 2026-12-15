@@ -1366,3 +1366,47 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 
 #structure .air-composition-label.methane { left: 42%; top: 21%; }
 #structure .air-composition-label.carbon-monoxide { left: 49%; top: 54%; }
+
+.history-top {
+  display: flex;
+  justify-content: center;
+  padding: clamp(36px, 6vw, 90px) 16px 40px;
+}
+.history-top-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text, #c1b49a);
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 22px);
+  cursor: pointer;
+  transition: color .2s ease, filter .2s ease;
+}
+.history-top-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: history-top-bounce 1.8s ease-in-out infinite;
+}
+.history-top-button svg:last-child { animation-delay: .12s; }
+.history-top-button:hover,
+.history-top-button:focus-visible {
+  color: #f6d8a4;
+  filter: drop-shadow(0 0 5px #eec78c) drop-shadow(0 0 12px #ce8e58);
+}
+@keyframes history-top-bounce {
+  0%, 55%, 100% { transform: translateY(0); }
+  68% { transform: translateY(-5px); }
+  78% { transform: translateY(2px); }
+  88% { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .history-top-button svg { animation: none; }
+}

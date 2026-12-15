@@ -439,3 +439,10 @@ document.addEventListener('pointerdown', () => {
 document.addEventListener('keydown', () => {
   document.documentElement.classList.remove('pointer-navigation');
 }, true);
+
+document.querySelector('.history-top-button').addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+});
