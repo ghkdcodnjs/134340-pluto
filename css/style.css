@@ -1175,9 +1175,3 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
   }
 }
 
-@media (max-width: 700px) {
-  #numbers .metrics .metric[data-mobile-scale] .unit {
-    position: relative;
-    top: 12px;
-  }
-}
