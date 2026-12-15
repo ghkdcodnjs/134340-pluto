@@ -117,6 +117,34 @@
 @media (max-width: 700px) {
   #numbers .metric:nth-child(n+3):nth-child(n) { font-size: clamp(41.055px, 10.8675vw, 72.45px); }
 }
+
+/* 카드의 폭과 행 간격 */
+#numbers .metric { margin: 0; }
+#numbers .metric-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2vw;
+}
+#numbers .metric-row .metric { flex: 0 0 auto; }
+#numbers .metric-row .metric.metric-medium { font-size: 6.0375vw; }
+#numbers .metric-row .metric.metric-small { font-size: 4.1055vw; }
+@media (min-width: 1001px) {
+  #numbers .metrics > .metric:nth-child(-n+2) { width: min(65vw, 100%); }
+  #numbers .metrics > .metric:nth-child(n+3) { width: min(38vw, 100%); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  #numbers .metrics > .metric { width: 100%; }
+  #numbers .metric-row { display: contents; }
+  #numbers .metric-row .metric { width: 100%; grid-column: span 2; }
+  #numbers .metric-row .metric.metric-medium, #numbers .metric-row .metric.metric-small { font-size: 5.43375vw; }
+}
+@media (max-width: 700px) {
+  #numbers .metric-row { display: contents; }
+  #numbers .metrics .metric { grid-column: 1 / -1; width: 100%; }
+  #numbers .metric-row .metric.metric-medium, #numbers .metric-row .metric.metric-small { font-size: clamp(41.055px, 10.8675vw, 72.45px); }
+}
 </style>
 </head>
 <body>
@@ -421,88 +449,92 @@
 </article>
 </section>
 <section id="numbers" aria-label="숫자로 보는 명왕성">
-<dl class="metrics">
-<div class="metric metric-mass">
+<div class="metrics">
+<dl class="metric metric-mass">
 <dt>질량<img class="metric-icon" src="images/5-4.png" alt=""></dt>
 <dd class="metric-number"><span class="mass-value"><span class="mass-base">1<span class="mass-dot">.</span>3 × 10</span><span class="mix-superscript">²</span><span class="mix-superscript">²</span></span></dd>
 <dd class="unit"><span class="mass-unit metric-unit">k<span>g</span></span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>부피<img class="metric-icon" src="images/5-3.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">7,020억</span></span></dd>
 <dd class="unit"><span class="metric-unit">km³</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>태양과의 거리<img class="metric-icon" src="images/5-6.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">59억</span></span></dd>
 <dd class="unit"><span class="metric-unit">km</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>지름<img class="metric-icon" src="images/5-2.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">2,37<span class="wide-gap-before">7</span></span></span></dd>
 <dd class="unit"><span class="metric-unit">km</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>발견 연도<img class="metric-icon" src="images/5-1.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">1930</span></span></dd>
 <dd class="unit"><span class="metric-unit">년</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>공전 주기<img class="metric-icon" src="images/5-11.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">249</span></span></dd>
 <dd class="unit"><span class="metric-unit">년</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>표면 온도<img class="metric-icon" src="images/5-14.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">−232</span></span></dd>
 <dd class="unit"><span class="metric-unit">°C</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric">
 <dt>자전축 기울기<img class="metric-icon" src="images/5-10.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">119.5</span></span></dd>
 <dd class="unit"><span class="metric-unit">°</span></dd>
-</div>
-<div class="metric">
+</dl>
+<div class="metric-row">
+<dl class="metric metric-medium">
 <dt>표면 반사율<img class="metric-icon" src="images/5-16.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">49~66</span></span></dd>
 <dd class="unit"><span class="metric-unit">%</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-medium">
 <dt>궤도 경사<img class="metric-icon" src="images/5-13.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">17.2</span></span></dd>
 <dd class="unit"><span class="metric-unit">°</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-medium">
 <dt>자전 속도<img class="metric-icon" src="images/5-9.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">13</span></span></dd>
 <dd class="unit"><span class="metric-unit">km/h</span></dd>
+</dl>
 </div>
-<div class="metric">
+<div class="metric-row">
+<dl class="metric metric-small">
 <dt>자전 주기<img class="metric-icon" src="images/5-8.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">6.4</span></span></dd>
 <dd class="unit"><span class="metric-unit">일</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-small">
 <dt>위성 개수<img class="metric-icon" src="images/5-7.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">5</span></span></dd>
 <dd class="unit"><span class="metric-unit">개</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-small">
 <dt>공전 속도<img class="metric-icon" src="images/5-12.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">4.6<span class="wide-gap-before">4</span></span></span></dd>
 <dd class="unit"><span class="metric-unit">km/s</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-small">
 <dt>밀도<img class="metric-icon" src="images/5-5.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">1.85</span></span></dd>
 <dd class="unit"><span class="metric-unit">g/cm³</span></dd>
-</div>
-<div class="metric">
+</dl>
+<dl class="metric metric-small">
 <dt>표면 중력<img class="metric-icon" src="images/5-15.png" alt=""></dt>
 <dd class="metric-number"><span class="metric-static"><span class="metric-base">0.62</span></span></dd>
 <dd class="unit"><span class="metric-unit">m/s²</span></dd>
-</div>
 </dl>
+</div>
+</div>
 </section>
 <section id="compare" aria-label="천체 비교">
 <div class="table-wrap">
