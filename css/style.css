@@ -258,6 +258,27 @@ html.has-routing #history .event[open] h3,
 html.has-routing #history .event-head:focus-visible h3 {
   opacity: 1;
 }
+#history .event-head svg text { pointer-events: visiblePainted; }
+#history .event-head svg,
+#history .event .portraits img {
+  transition: filter .2s ease;
+}
+@media (hover: hover) {
+  #history .event h3:hover svg {
+    filter: drop-shadow(0 0 5px #ead9b480);
+  }
+  #history .event .portraits img:hover {
+    filter: drop-shadow(0 0 6px #ead9b488) brightness(1.08);
+  }
+}
+#history .event-head:focus-visible svg,
+#history .event-head:focus-visible .portraits img {
+  filter: drop-shadow(0 0 5px #ead9b480);
+}
+@media (prefers-reduced-motion: reduce) {
+  #history .event-head svg,
+  #history .event .portraits img { transition: none; }
+}
 .columns {
   position: relative;
   z-index: 1;
