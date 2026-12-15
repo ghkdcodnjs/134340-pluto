@@ -372,3 +372,11 @@ for (const figure of document.querySelectorAll('.moon-magnifier')) {
   figure.addEventListener('pointerleave', () => figure.classList.remove('is-magnifying'));
   figure.addEventListener('pointercancel', () => figure.classList.remove('is-magnifying'));
 }
+
+// 포인터 이동과 키보드 탐색의 포커스 표시를 구분한다.
+document.addEventListener('pointerdown', () => {
+  document.documentElement.classList.add('pointer-navigation');
+}, true);
+document.addEventListener('keydown', () => {
+  document.documentElement.classList.remove('pointer-navigation');
+}, true);
