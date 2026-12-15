@@ -1171,6 +1171,33 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 @media (max-width: 700px) {
   #home .hero, #home h1, #home > p {
     position: relative;
-    top: -24px;
+    top: -44px;
+  }
+}
+
+@media (max-width: 700px) {
+  #numbers .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  #numbers .metrics > .metric:nth-child(-n+2) {
+    grid-column: 1 / -1;
+    width: fit-content;
+  }
+  #numbers .metric-row { display: contents; }
+  #numbers .metrics .metric[data-mobile-scale]:not([data-mobile-scale="1.9"]) {
+    grid-column: auto;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font-size: clamp(22px, 6vw, 42px);
+  }
+  #numbers .metrics .metric[data-mobile-scale]:not([data-mobile-scale="1.9"]) dt {
+    font-size: clamp(12px, 3.2vw, 18px);
+    margin-bottom: 5px;
+  }
+  #numbers .metrics .metric[data-mobile-scale] .unit {
+    position: relative;
+    top: 5px;
   }
 }
