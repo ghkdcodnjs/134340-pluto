@@ -108,59 +108,25 @@ comparison.tHead.addEventListener('click', event => {
 
 const timeline = document.querySelector('.timeline');
 const header = document.querySelector('header');
-const timelineHeading = timeline.querySelector(':scope > h2');
-const timelineDot = timeline.querySelector('.timeline-dot');
-const timelineSummaries = [...timeline.querySelectorAll('summary')];
-const timelineMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const timelineEvents = [...timeline.querySelectorAll('.event')];
 let timelineFrame = 0;
-let timelineAnchorY = null;
-let dotPosition = null;
-let trailPosition = null;
-let lastTimelineFrame = 0;
 
-function updateTimeline(now) {
+function updateTimeline() {
   timelineFrame = 0;
   const bounds = timeline.getBoundingClientRect();
-  if (!bounds.height) {
-    dotPosition = trailPosition = timelineAnchorY = null;
-    lastTimelineFrame = 0;
-    return;
-  }
-  const heading = timelineHeading.getBoundingClientRect();
-  const headingCenter = heading.top + heading.height / 2;
-  if (timelineAnchorY === null) {
-    timelineAnchorY = Math.max(header.getBoundingClientRect().bottom + 12,
-      Math.min(headingCenter, window.innerHeight * .55));
-  }
-  const start = headingCenter - bounds.top;
-  const target = Math.min(bounds.height - 8, Math.max(start, timelineAnchorY - bounds.top));
-  const elapsed = lastTimelineFrame ? Math.min(50, now - lastTimelineFrame) : 16;
-  lastTimelineFrame = now;
-  if (dotPosition === null || timelineMotion.matches) dotPosition = target;
-  else dotPosition += (target - dotPosition) * (1 - Math.exp(-elapsed / 105));
-  if (trailPosition === null || timelineMotion.matches) trailPosition = dotPosition;
-  else trailPosition += (dotPosition - trailPosition) * (1 - Math.exp(-elapsed / 180));
+  if (!bounds.height) return;
 
-  const screenY = bounds.top + dotPosition;
-  let glow = 0;
-  for (const summary of timelineSummaries) {
-    const rect = summary.getBoundingClientRect();
-    const distance = Math.abs(screenY - (rect.top + rect.height / 2));
-    const reach = Math.max(38, rect.height * .45);
-    glow = Math.max(glow, Math.max(0, 1 - distance / reach));
-  }
-  const progress = Math.max(0, Math.min(1, dotPosition / Math.max(1, bounds.height - 8)));
-  const trailOffset = trailPosition - dotPosition;
-  timelineDot.style.setProperty('--dot-y', dotPosition.toFixed(2) + 'px');
-  timelineDot.style.setProperty('--dot-size', (8 + progress * 7).toFixed(2) + 'px');
-  timelineDot.style.setProperty('--dot-glow', glow.toFixed(3));
-  timelineDot.style.setProperty('--trail-offset', trailOffset.toFixed(2) + 'px');
-  timelineDot.style.setProperty('--trail-opacity', Math.min(.32, Math.abs(trailOffset) / 35).toFixed(3));
+  const scrollRoot = document.scrollingElement;
+  const scrollRange = scrollRoot.scrollHeight - scrollRoot.clientHeight;
+  const progress = scrollRange > 0
+    ? Math.max(0, Math.min(1, scrollRoot.scrollTop / scrollRange))
+    : 0;
+  timeline.style.setProperty('--dot-progress', (progress * 100) + '%');
 
-  if (!timelineMotion.matches && (Math.abs(target - dotPosition) > .1 || Math.abs(trailOffset) > .1)) {
-    scheduleTimeline();
-  } else {
-    lastTimelineFrame = 0;
+  for (const event of timelineEvents) {
+    const summary = event.firstElementChild.getBoundingClientRect();
+    const center = summary.top + summary.height / 2 - bounds.top;
+    event.classList.toggle('is-passed', progress * bounds.height >= center);
   }
 }
 
@@ -168,22 +134,14 @@ function scheduleTimeline() {
   if (!timelineFrame) timelineFrame = requestAnimationFrame(updateTimeline);
 }
 
-function resetTimeline() {
-  timelineAnchorY = dotPosition = trailPosition = null;
-  lastTimelineFrame = 0;
-  scheduleTimeline();
-}
-
 window.addEventListener('scroll', scheduleTimeline, { passive: true });
-window.addEventListener('hashchange', resetTimeline);
-window.addEventListener('resize', resetTimeline);
-timelineMotion.addEventListener('change', resetTimeline);
+window.addEventListener('hashchange', scheduleTimeline);
+window.addEventListener('resize', scheduleTimeline);
 timeline.addEventListener('toggle', scheduleTimeline, true);
 if ('ResizeObserver' in window) {
   const timelineResizeObserver = new ResizeObserver(scheduleTimeline);
   timelineResizeObserver.observe(timeline);
 }
-document.fonts?.ready.then(resetTimeline);
 scheduleTimeline();
 
 document.addEventListener('click', event => {
@@ -341,72 +299,6 @@ document.addEventListener('load', event => {
   if (event.target instanceof HTMLImageElement) scheduleDetailArrows();
 }, true);
 scheduleDetailArrows();
-
-// 일대기 제목은 전체 높이를 유지하면서 글자 단위로 4초 동안 표시한다.
-const historyTitle = document.querySelector('#history .timeline > h2');
-const typingMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const historyTitleText = historyTitle.textContent.trim();
-const historyTimeline = historyTitle.closest('.timeline');
-let typingFrame = 0;
-let typingOutput = null;
-let typingCaret = null;
-
-function stopHistoryTyping() {
-  historyTimeline.classList.remove('is-typed');
-  if (typingFrame) cancelAnimationFrame(typingFrame);
-  typingFrame = 0;
-  if (typingOutput) typingOutput.data = historyTitleText;
-  if (typingCaret) typingCaret.remove();
-}
-
-function startHistoryTyping() {
-  stopHistoryTyping();
-  if (location.hash !== '#history') return;
-  if (typingMotion.matches) {
-    historyTimeline.classList.add('is-typed');
-    return;
-  }
-  if (!typingOutput) {
-    historyTitle.textContent = '';
-    historyTitle.classList.add('timeline-title-typing');
-    historyTitle.setAttribute('aria-label', historyTitleText);
-    const reference = document.createElement('span');
-    reference.className = 'timeline-title-reference';
-    reference.setAttribute('aria-hidden', 'true');
-    reference.textContent = historyTitleText;
-    const output = document.createElement('span');
-    output.className = 'timeline-title-output';
-    output.setAttribute('aria-hidden', 'true');
-    typingOutput = document.createTextNode('');
-    output.append(typingOutput);
-    typingCaret = document.createElement('span');
-    typingCaret.className = 'timeline-caret';
-    historyTitle.append(reference, output);
-  }
-  const output = typingOutput.parentElement;
-  typingOutput.data = '';
-  output.append(typingCaret);
-  const characters = typeof Intl.Segmenter === 'function'
-    ? [...new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(historyTitleText)].map(part => part.segment)
-    : Array.from(historyTitleText);
-  let started;
-  function typeFrame(now) {
-    if (started === undefined) started = now;
-    const count = Math.min(characters.length, Math.floor((now - started) / 4000 * characters.length));
-    typingOutput.data = characters.slice(0, count).join('');
-    if (count < characters.length) typingFrame = requestAnimationFrame(typeFrame);
-    else {
-      typingFrame = 0;
-      typingCaret.remove();
-      historyTimeline.classList.add('is-typed');
-    }
-  }
-  typingFrame = requestAnimationFrame(typeFrame);
-}
-
-window.addEventListener('hashchange', startHistoryTyping);
-typingMotion.addEventListener('change', startHistoryTyping);
-startHistoryTyping();
 
 // 위성 사진의 실제 표시 크기에 맞춰 확대 영역을 이동한다.
 for (const figure of document.querySelectorAll('.moon-magnifier')) {
