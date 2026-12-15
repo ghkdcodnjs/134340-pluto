@@ -100,7 +100,13 @@ document.addEventListener('click', event => {
 
   const show = control.getAttribute('aria-pressed') !== 'true';
   for (const button of detail.querySelectorAll('.hotspot[data-topic], .spectrum-trigger[data-topic]')) {
-    button.setAttribute('aria-pressed', String(show && button === control));
+    const selected = show && button === control;
+    button.setAttribute('aria-pressed', String(selected));
+    if (button.classList.contains('hotspot')) {
+      button.textContent = selected ? '−' : '+';
+      const label = button.getAttribute('aria-label');
+      if (label) button.setAttribute('aria-label', label.replace(/설명 (보기|닫기)$/, selected ? '설명 닫기' : '설명 보기'));
+    }
   }
   for (const panel of detail.querySelectorAll('[data-topic-panel]')) {
     panel.hidden = !show || panel.dataset.topicPanel !== control.dataset.topic;

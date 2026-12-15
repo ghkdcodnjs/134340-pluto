@@ -520,7 +520,7 @@ tbody th { padding: 1.04em .3em; }
   width: clamp(36px, 3.2vw, 48px);
   aspect-ratio: 1;
   padding: 0;
-  border: 2px solid var(--space);
+  border: 0;
   border-radius: 50%;
   background: var(--ink);
   color: var(--space);
@@ -577,8 +577,8 @@ tbody th { padding: 1.04em .3em; }
 /* 비교표와 구조 화면의 글자 및 버튼 크기 */
 .compare-mobile-break { display: none; }
 #structure .cutaway > a {
-  font-size: 2em;
-  border-width: 4px;
+  font-size: 1.3333em;
+  border-width: 3px;
   translate: -50% -50%;
 }
 #structure .cutaway > a:last-child {
@@ -587,11 +587,11 @@ tbody th { padding: 1.04em .3em; }
   translate: 0 -50%;
 }
 @media (min-width: 701px) {
-  #structure .structure-overview > p { font-size: 1.5rem; }
+  #structure .structure-overview > p { font-size: 1rem; }
 }
 @media (max-width: 700px) {
   #compare .compare-mobile-break { display: initial; }
-  #structure .cutaway > a { font-size: clamp(19px, 5.1vw, 26px); border-width: 3px; }
+  #structure .cutaway > a { font-size: clamp(13px, 3.4vw, 17.33px); border-width: 2px; }
   #structure .cutaway > a:nth-of-type(1) { left: 38%; }
   #structure .cutaway > a[href*="surface"] { left: 65%; }
   #structure .cutaway > a:last-child { top: 37%; }
@@ -610,8 +610,18 @@ tbody th { padding: 1.04em .3em; }
 }
 
 
-#compare thead button { border-radius: .2em; }
+#compare thead button { border-radius: .65em; }
 .orbit-styx .moon > span,
 .orbit-nix .moon > span,
 .orbit-kerberos .moon > span,
 .orbit-hydra .moon > span { margin-top: .12em; }
+
+#structure .structure-overview > p {
+  min-height: clamp(83px, 12.67vh, 140px);
+  gap: clamp(4px, .67vh, 7px);
+}
+@media (max-width: 700px) {
+  #structure .structure-overview > p { font-size: .6667rem; min-height: 0; }
+  #structure .hotspot-image { width: min(80%, 40svh); }
+  #structure .hotspot-image > img { width: 100%; height: auto; max-height: none; }
+}
