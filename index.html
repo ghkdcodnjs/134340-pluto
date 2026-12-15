@@ -133,6 +133,8 @@
 @media (min-width: 1001px) {
   #numbers .metrics > .metric:nth-child(-n+2) { width: min(65vw, 100%); }
   #numbers .metrics > .metric:nth-child(n+3) { width: min(38vw, 100%); }
+  /* 두 번째 열 카드의 오른쪽 끝에 두 행을 맞춘다. */
+  #numbers .metric-row { width: min(100%, calc(50% + 38.6vw)); }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
   #numbers .metrics > .metric { width: 100%; }
