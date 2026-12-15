@@ -198,10 +198,10 @@
     padding-bottom: calc(var(--pad) + 1.5vw);
   }
   #numbers .metrics .metric:is([data-metric="1"], [data-metric="2"]) .unit {
-    margin-bottom: 2.7vw;
+    margin-bottom: 1.9vw;
   }
   #numbers .metrics .metric[data-metric="1"] .unit {
-    margin-bottom: 4.2vw;
+    margin-bottom: 3.4vw;
   }
   #numbers .metrics .metric:is([data-metric="14"], [data-metric="15"], [data-metric="16"]) .unit {
     margin-bottom: .2vw;
