@@ -105,6 +105,18 @@
   #numbers .metric:nth-child(n) { grid-column: span 1; font-size: clamp(34px, 9vw, 60px); }
   #numbers .metric:nth-child(-n+2) { font-size: clamp(42px, 12vw, 76px); }
 }
+
+/* 수치 카드 크기 조정 */
+#numbers .metric:nth-child(n+3):nth-child(-n+8) { font-size: 8.4vw; }
+#numbers .metric:nth-child(n+9):nth-child(-n+11) { font-size: 5.25vw; }
+#numbers .metric:nth-child(n+12) { font-size: 3.57vw; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  #numbers .metric:nth-child(n+3):nth-child(-n+8) { font-size: 7.35vw; }
+  #numbers .metric:nth-child(n+9):nth-child(n) { font-size: 4.725vw; }
+}
+@media (max-width: 700px) {
+  #numbers .metric:nth-child(n+3):nth-child(n) { font-size: clamp(35.7px, 9.45vw, 63px); }
+}
 </style>
 </head>
 <body>
