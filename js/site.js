@@ -110,10 +110,11 @@ document.addEventListener('click', event => {
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function prepareMetric(value) {
-  const finalText = value.textContent.trim();
+  const finalText = value.dataset.massValue || value.textContent.trim();
   const reference = document.createElement('span');
   reference.className = 'metric-reference';
-  reference.textContent = finalText;
+  if (value.dataset.massValue) reference.append(value.querySelector('.mass-static').cloneNode(true));
+  else reference.textContent = finalText;
   const visual = document.createElement('span');
   visual.className = 'metric-mix';
   visual.setAttribute('aria-hidden', 'true');
@@ -134,9 +135,9 @@ function animateMetric(value, { finalText, visual }) {
     const pool = /[0-9]/.test(character) ? '0123456789' : superscripts.includes(character) ? superscripts : '';
     const glyph = document.createElement('span');
     if (pool === '0123456789') glyph.className = 'mix-digit';
-    else if (superscripts.includes(character)) glyph.className = 'mix-superscript';
+    else if (superscripts.includes(character)) glyph.className = value.dataset.massValue ? 'mass-exponent' : 'mix-superscript';
     if (spacedBefore.get(finalText)?.includes(index)) glyph.classList.add('wide-gap-before');
-    return { character, pool, glyph };
+    return { character, pool, glyph, display: value.dataset.massValue && superscripts.includes(character) ? String(superscripts.indexOf(character)) : character };
   });
   visual.replaceChildren(...characters.map(item => item.glyph));
 
@@ -148,17 +149,20 @@ function animateMetric(value, { finalText, visual }) {
     const tick = Math.floor((now - start) / 65);
     const active = Math.floor((now - start) / step) - 1;
     if (reducedMotion.matches || active >= characters.length) {
-      for (const { character, glyph } of characters) glyph.textContent = character;
+      for (const { display, glyph } of characters) glyph.textContent = display;
       visual.className = 'metric-final';
       value.classList.remove('metric-value');
       value.replaceChildren(visual);
       return;
     }
     if (tick !== lastTick) {
-      for (const [index, { glyph, character, pool }] of characters.entries()) {
-        glyph.textContent = index < active ? character
-          : index === active ? (pool ? pool[Math.floor(Math.random() * pool.length)] : character)
-          : '';
+      for (const [index, { glyph, character, pool, display }] of characters.entries()) {
+        if (index < active) glyph.textContent = display;
+        else if (index === active) {
+          glyph.textContent = value.dataset.massValue && superscripts.includes(character)
+            ? String(Math.floor(Math.random() * 10))
+            : pool ? pool[Math.floor(Math.random() * pool.length)] : display;
+        } else glyph.textContent = '';
       }
       lastTick = tick;
     }
