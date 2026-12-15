@@ -1349,3 +1349,11 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
   text-align: center;
 }
 #structure .air-composition-label.methane { top: 6%; }
+
+#structure .air-composition-label.methane,
+#structure .air-composition-label.carbon-monoxide {
+  right: auto;
+  width: max-content;
+}
+#structure .air-composition-label.methane { left: 52%; top: 9%; }
+#structure .air-composition-label.carbon-monoxide { left: 43%; top: 49%; }
