@@ -147,6 +147,15 @@
   #numbers .metrics .metric { grid-column: 1 / -1; width: 100%; }
   #numbers .metric-row .metric.metric-medium, #numbers .metric-row .metric.metric-small { font-size: clamp(41.055px, 10.8675vw, 72.45px); }
 }
+
+@media (min-width: 1001px) {
+  #numbers .metric-row .metric-medium:not(:first-child),
+  #numbers .metric-row .metric-small:not(:nth-child(3)) {
+    flex: 0 0 var(--matched-card-width, auto);
+    width: var(--matched-card-width, auto);
+    min-width: 0;
+  }
+}
 </style>
 </head>
 <body>

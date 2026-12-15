@@ -191,3 +191,22 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   window.addEventListener('resize', animateVisibleMetrics);
   animateVisibleMetrics();
 }
+
+const metricRows = [...document.querySelectorAll('#numbers .metric-row')];
+for (const row of metricRows) {
+  const reference = row.querySelector('.metric-medium:first-child, .metric-small:nth-child(3)');
+  if (!reference) continue;
+
+  const matchCardWidth = () => {
+    const width = reference.getBoundingClientRect().width;
+    if (width > 0) row.style.setProperty('--matched-card-width', width + 'px');
+  };
+
+  matchCardWidth();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(matchCardWidth);
+    observer.observe(reference);
+  } else {
+    window.addEventListener('resize', matchCardWidth);
+  }
+}
