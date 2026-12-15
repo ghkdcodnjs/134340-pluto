@@ -1335,3 +1335,5 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 #compare tbody::before {
   top: 0;
 }
+
+#structure .air-composition-label.methane { top: 3%; }
