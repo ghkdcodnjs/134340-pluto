@@ -130,24 +130,26 @@ nav a[aria-current="page"] { font-weight: 700; }
 /* 2 일대기 */
 #history {
   padding: 0 var(--gutter) clamp(24px, 5vw, 72px);
-  overflow: clip;
   --history-image-size: clamp(44px, 11.7vw, 160px);
   --history-axis-gap: clamp(4px, 2.2vw, 34px);
 }
+/* 행성 이미지와 두 제목 원호의 중심은 SVG 좌표 (335, 250)이다. */
 .history-intro {
-  display: grid;
-  justify-items: center;
   position: relative;
+  justify-self: center;
+  width: min(100%, clamp(236px, 57.62vw, 750px));
+  margin-top: clamp(-160px, -12vw, -46px);
 }
 .history-pluto {
-  width: clamp(176px, 43vw, 560px);
+  position: absolute;
+  inset: 0 0 auto;
+  width: calc(100% * 500 / 670);
   aspect-ratio: 1;
   object-fit: contain;
-  margin-top: clamp(-160px, -12vw, -46px);
-  margin-bottom: clamp(-44px, -3vw, -12px);
+  margin-inline: auto;
 }
 .history-intro h2 {
-  width: clamp(220px, 50vw, 660px);
+  position: relative;
   color: var(--ink);
 }
 .history-intro svg {
@@ -1201,4 +1203,25 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
     position: relative;
     top: -44px;
   }
+}
+
+
+@media (min-width: 701px) {
+  #home > .hero, #home > p {
+    position: relative;
+    top: 40px;
+  }
+}
+
+.cta-arrow { display: inline-block; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #home .cta:hover .cta-arrow {
+    animation: cta-arrow-hop .66s ease-in-out infinite;
+  }
+}
+@keyframes cta-arrow-hop {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(.22em); }
+  68% { transform: translateX(.08em); }
+  83% { transform: translateX(.13em); }
 }
