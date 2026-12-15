@@ -980,8 +980,7 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 .detail-arrow { -webkit-tap-highlight-color: transparent; }
 
 /* 홈 문장과 CTA */
-#home.is-current p span:nth-child(4) { animation-delay: 5.45s; }
-#home.is-current .cta { animation-delay: 6.2s; }
+#home.is-current .cta { animation-delay: 5.45s; }
 @media (min-width: 701px) {
   #home .cta { position: relative; top: -5px; }
 }
@@ -1008,3 +1007,12 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
   display: block;
   transform: translateY(2px);
 }
+
+
+/* 비교 화면에서 선택 전에는 반투명 원을 표시한다. */
+#compare thead .compare-planet {
+  background: rgb(193 180 154 / 30%);
+}
+#compare thead .compare-planet img { opacity: 0; }
+#compare thead th.selected .compare-planet { background: transparent; }
+#compare thead th.selected .compare-planet img { opacity: 1; }
