@@ -330,6 +330,19 @@ html.has-routing #history .event-head:focus-visible h3 {
   transform-origin: 0 0;
 }
 .moon img { width: clamp(28px, 4.2vw, 72px); }
+.moon::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.moon img { position: relative; z-index: 1; }
+.moon > span { z-index: 1; }
 .moon > span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: .4em; white-space: nowrap; text-align: center; }
 .moon:hover img { filter: drop-shadow(0 0 8px #c1b49ab0); }
 .orbit-charon { --ring: 3; --start: -145deg; --duration: 44s; }
