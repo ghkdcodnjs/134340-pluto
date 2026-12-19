@@ -1422,3 +1422,17 @@ html.pointer-navigation [tabindex="-1"]:focus { outline: none; }
 @media (min-width: 701px) {
   .detail-arrow { font-size: 67.5px; }
 }
+
+/* 위성 이름 주변도 해당 위성의 링크로 선택한다. */
+#moons .moon > span::after {
+  content: "";
+  position: absolute;
+  inset: -12px -18px;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #moons .orbit:active,
+  #moons .orbit:active .moon {
+    animation-play-state: paused;
+  }
+}
